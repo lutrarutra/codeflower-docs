@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.49.6
+
+*2026-12-01*
+
+- Sandboxes run sandbox 0.47.0: agents can ask you for files they cannot download themselves, and files you attach in the chat land in `attachments/`. The window has the changes of ui 0.51.0: paste, drop or choose files to attach them to a message.
+
 ## v0.49.5
 
 *2026-11-27*

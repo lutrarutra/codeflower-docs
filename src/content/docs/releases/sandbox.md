@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.47.0
+
+*2026-12-01*
+
+- Files you attach in the chat land in `attachments/` in the workspace, and the agent opens them before it answers.
+- Agents can ask you for files with `codeflower-upload`, e.g. a paper or dataset whose site blocks downloads from the sandbox (a bot check, a login, a licence), or data only on your computer. You choose the files in a dialog in the chat; the agent gets their paths.
+- The page shows attachments (ui 0.51.0).
+
 ## v0.46.0
 
 *2026-11-27*

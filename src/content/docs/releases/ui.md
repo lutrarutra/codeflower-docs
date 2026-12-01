@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.51.0
+
+*2026-12-01*
+
+- Attach files to a message: paste them (a screenshot from the clipboard too), drop them on the message box, or choose them with the paperclip (Shift+click for a folder). They go into `attachments/` in the workspace when you send, and the message shows them: images as thumbnails, text files with their first lines.
+- When the agent asks you for files it cannot download itself, a dialog shows what it needs and where to get it; drop or choose the files there, or decline. They show in the chat as yours.
+- The page's file tree has an *Attachments* folder.
+
 ## v0.50.0
 
 *2026-11-27*

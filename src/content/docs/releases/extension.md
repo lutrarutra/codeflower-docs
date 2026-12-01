@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.41.0
+
+*2026-12-01*
+
+- Attach files to a message by pasting, dropping or with the paperclip, and answer the agent's requests for files, as in ui 0.51.0.
+- The Files tree has an *Attachments* folder.
+
 ## v0.40.0
 
 *2026-11-27*
