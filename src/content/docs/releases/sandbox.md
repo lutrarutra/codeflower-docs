@@ -7,6 +7,15 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.48.0
+
+*2026-12-08*
+
+- A reproducible pipeline can list inputs that only a person can download (behind a bot check, a sign-in or an access agreement), with the page and the steps to get each. They are never packed; the archive says how to get them, and `codeflower-repro test --data FOLDER` takes them from a folder after checking their checksums.
+- `codeflower-repro freeze` keeps a copy of every `values.json` a pipeline writes, so the archive carries the reproduced values themselves.
+- Audits use codeflower-audit 0.4.0: recorded values come from the pipeline, and a sealed audit says how to rerun it.
+- The chat page has the changes of ui 0.52.0.
+
 ## v0.47.1
 
 *2026-12-08*

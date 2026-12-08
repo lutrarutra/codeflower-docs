@@ -95,6 +95,17 @@ Each input either travels **in the archive** or is **downloaded** from a URL whe
 Either way, code flower checks every input's checksum before running. To get a single file that reproduces without
 any download, ask the agent to pack **with all data**: inputs with a URL are bundled too.
 
+Some files no program can download: the site answers with a bot check, or needs a sign-in or an access
+agreement. You download those in your own browser, and the agent lists each as an input **by hand**, with the page
+it is on and the steps you took there. It is not packed. Whoever reproduces the archive gets the file the same
+way, puts it in a folder and passes that folder with `--data`. The checksum makes sure it is the same file:
+
+```sh
+codeflower reproduce smith2026.tar.gz --data ~/Downloads/smith2026 --output repro
+```
+
+Without `--data`, or with a file missing, the run stops and lists what to download by hand, and how.
+
 When the agent bundles data, it bundles **only what the pipeline reads**, in a compact format: for example only
 the raw counts and the few cell annotations used from an AnnData file, not the embeddings, graphs and layers the
 pipeline recomputes; only the columns a table needs; only the region of a BAM file that is analysed. It makes that

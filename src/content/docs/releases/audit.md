@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.4.0
+
+*2026-12-08*
+
+- Every value an audit records comes from its pipeline: a step writes what a result reproduced to `results/<id>/values.json`, and `check`, `score` and `compare` read the values from there instead of from `targets.yaml`. Values typed by hand that differ are an error, and `check --final` compares the values with the copy in the packed pipeline.
+- A sealed audit's README says how to rerun it: the command, every input and how to get it (including files to download by hand, with the steps), the environment and what each result needs (seal version 3). `verify` also checks that `pipeline/` is what `pipeline.tar.gz` holds and that every value in `audit.json` is the one the pipeline wrote. Audits sealed with earlier releases still verify.
+- The agent adds a file you downloaded for it by hand (behind a bot check, a sign-in or an access agreement) to the pipeline as an input by hand, with the steps to get it.
+
 ## v0.3.0
 
 *2026-11-27*

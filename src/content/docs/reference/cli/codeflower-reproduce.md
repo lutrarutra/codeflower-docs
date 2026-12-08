@@ -15,7 +15,9 @@ No agent is involved and no sign-in is needed. In a new sandbox with a new, thro
 ```sh
 1. downloads the archive's input data and checks each file's sha256 (on this
    computer, into a temporary folder, or kept in --cache), and checks the
-   archive (no network);
+   archive (no network). An input that only a person can download (behind a
+   bot check, a sign-in or an access agreement) is one you get yourself, as
+   the archive says, and give with --data FOLDER; its sha256 is checked too;
 2. restores the software environment from the archive's lockfiles: only the
    package indexes (PyPI, conda, CRAN, Bioconductor, GitHub) are reachable
    where the engine can restrict the network (Linux, Apptainer); on macOS and
@@ -46,6 +48,7 @@ codeflower reproduce ARCHIVE --output DIR [flags]
   codeflower reproduce https://zenodo.org/records/123/files/smith2026.tar.gz -o repro
   codeflower reproduce smith2026.tar.gz --snapshot smith2026-env-amd64.tar.gz -o repro
   codeflower reproduce smith2026.tar.gz --validate -o check
+  codeflower reproduce smith2026.tar.gz --data ~/Downloads/smith2026 -o repro
 ```
 
 ## Flags
@@ -55,6 +58,7 @@ codeflower reproduce ARCHIVE --output DIR [flags]
 | `--cache string` |  | folder to keep downloaded archives and data in for later runs (default: a temporary folder, removed afterwards) |
 | `--cores int` |  | cores the pipeline may use (default: the archive's) |
 | `--cpus int` |  | CPUs the sandbox may use (Docker and Podman) |
+| `--data string` |  | folder with the inputs only a person can download, at their paths in the archive or by name (the run lists them when they are missing) |
 | `--engine string` | `auto` | container engine: auto, docker, podman, or apptainer (or set $CODEFLOWER_ENGINE) |
 | `--image string` |  | run this image instead of the archive's (a Docker/Podman image name, or an Apptainer .sif file) |
 | `--keep-state` |  | keep the run's temporary folder (the throwaway project, the unpacked archive), to look into a failure |

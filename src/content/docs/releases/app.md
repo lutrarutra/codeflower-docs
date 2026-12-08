@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.50.0
+
+*2026-12-08*
+
+- `codeflower reproduce --data FOLDER` takes the inputs only a person can download from a folder, at their paths in the archive or by name, and checks their checksums. Without them, the run stops and lists what to download by hand, and how.
+- Sandboxes run sandbox 0.48.0, and `codeflower audit` is codeflower-audit 0.4.0: `codeflower audit verify` checks seal 3 audits, their pipeline and their values. The window has the changes of ui 0.52.0: a message you send shows as on its way until the agent has it.
+
 ## v0.49.7
 
 *2026-12-08*

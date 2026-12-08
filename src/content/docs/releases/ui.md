@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.52.0
+
+*2026-12-08*
+
+- A message you send shows at once, muted with *Sending…*, until the agent has it, so a slow network no longer looks as if nothing happened. A message going to the queue shows there with a spinner until the sandbox has it.
+
 ## v0.51.0
 
 *2026-12-01*
