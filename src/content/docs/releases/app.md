@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.49.7
+
+*2026-12-08*
+
+- Sandboxes run sandbox 0.47.1, with Claude ACP adapter 0.115.1 (Agent SDK 0.3.337) and Codex ACP adapter 2.13.0 (Codex 0.172.0).
+
 ## v0.49.6
 
 *2026-12-01*

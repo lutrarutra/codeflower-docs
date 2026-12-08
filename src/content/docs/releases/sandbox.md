@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.47.1
+
+*2026-12-08*
+
+- Claude Code: Claude ACP adapter 0.115.1 (Agent SDK 0.3.337). You can edit a sent message and rewind the same session, use `/plugin`, and the command list shows only the commands that work in the chat. Chats follow the permission mode Claude Code reports, and a session no longer starts silently when Claude Code skipped an invalid settings file: it tells you which file to fix.
+- Codex: Codex ACP adapter 2.13.0 with Codex 0.172.0. Editing a message rewinds the session in place, chats get their title during the first turn, messages between subagents and their parents are shown, MCP tool calls have clearer titles and permission prompts, and spend-limit and provider errors are reported as soon as they arrive.
+- Updated base images.
+
 ## v0.47.0
 
 *2026-12-01*
