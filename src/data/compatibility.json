@@ -1124,5 +1124,24 @@
       "dsh": "0.2.2-rc.5",
       "opencode": "1.19.6"
     }
+  },
+  {
+    "app": "v0.50.1",
+    "sandbox": "v0.48.1",
+    "sandboxImage": "ghcr.io/lutrarutra/codeflower-sandbox:0.48.1",
+    "ui": "v0.52.1",
+    "storyteller": "v0.8.0",
+    "extension": "v0.42.1",
+    "tunnel": "dev",
+    "tunnelProtocol": 1,
+    "claudeAgentSdk": "0.3.337",
+    "audit": "v0.4.1",
+    "agents": {
+      "claude": "0.115.1",
+      "codex": "0.172.0",
+      "codexAcp": "2.13.0",
+      "dsh": "0.2.2-rc.5",
+      "opencode": "1.19.6"
+    }
   }
 ]

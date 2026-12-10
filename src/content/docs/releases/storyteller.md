@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.8.0
+
+*2026-12-10*
+
+- Reports can show math: TeX as `$…$` inline or `$$…$$` on its own line, in text, summaries, callouts and captions, and `r.equation(tex, key=)` for numbered equations that `[](#key)` refers to as "Equation 1". It is typeset when the report is written, so it shows without scripts: in the static view, in print and in the PDF. TeX that cannot be typeset shows as code, and `finalize()` and `storyteller check` say why. Math needs Node.js, which the sandbox has.
+
 ## v0.7.1
 
 *2026-11-27*

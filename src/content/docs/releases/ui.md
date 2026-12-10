@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.52.1
+
+*2026-12-10*
+
+- A link to a section of a report open in the chat scrolls to that section, instead of loading the page into the report's frame.
+
 ## v0.52.0
 
 *2026-12-08*

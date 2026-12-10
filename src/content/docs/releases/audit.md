@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.4.1
+
+*2026-12-10*
+
+- Accepts reports written with storyteller 0.8.0.
+
 ## v0.4.0
 
 *2026-12-08*

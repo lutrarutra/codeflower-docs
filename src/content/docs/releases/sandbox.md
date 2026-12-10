@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.48.1
+
+*2026-12-10*
+
+- Reports can show math, with storyteller 0.8.0.
+- Audits use codeflower-audit 0.4.1, which accepts reports with math.
+- The chat page has the changes of ui 0.52.1: links to a section of a report scroll to it.
+
 ## v0.48.0
 
 *2026-12-08*
