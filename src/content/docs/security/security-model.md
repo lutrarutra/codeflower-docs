@@ -16,14 +16,34 @@ The agent runs only inside a container, as your own user (not root), and sees:
 - the network: unrestricted by default, or only its agent's service and your allowlist with
   [network isolation](/guides/network-isolation/)
 
-It does not see the rest of your files, your home folder, or your environment variables. The app keeps API keys out
-of the agent's environment.
+It does not see the rest of your files, your home folder, or your environment variables. Claude Code's and Codex's
+API keys from config.yaml stay with the app, which adds them to the agent's requests; the other credentials are in
+the project, where the agent can read them (see [below](#prompt-injection-and-credentials)).
 
 What remains possible: anything with the mounted data and the network it has. Mount only what the task needs, mount
 data read-only, and isolate the network for sensitive data. Every allowed host is a place data could be sent to.
 
 An [orchestrator](/guides/orchestrator/) lets a hosted model direct a model on your cluster without being given the
 data, but only as long as both follow their instructions: it is no boundary against a determined agent.
+
+## Prompt injection and credentials
+
+Text the agent reads (a data file, a paper, a web page, an issue) can contain instructions meant to take it over.
+Agents are trained to resist them, and code flower tells them to take such text as data, but neither rules an attack
+out. An agent that is taken over can do anything the agent can, including reading the sandbox's files and sending
+what it finds to any host its network reaches.
+
+What it could find:
+
+| Credential | Where it is | Readable by the agent |
+| --- | --- | --- |
+| Claude Code's or Codex's API key in config.yaml | with the app, which adds it to the agent's requests | no: the sandbox has a placeholder that works only for it, while it runs |
+| A Claude subscription token (`claude setup-token`) in config.yaml | Claude Code's settings in the project | yes, one long-lived token |
+| A sign-in made in the sandbox | the agent's files in the project (`harness/`) | yes, with its refresh token |
+| DeepSeek's key, keys typed into a sign-in, MCP servers' secrets | the project, or the agent's sessions | yes |
+
+Prefer an API key with a spending limit, especially for data or code from others; isolate the network where you can,
+which leaves only the agent's provider, the package sources you allow and your allowlist as places to send things.
 
 ## Who can control a sandbox
 

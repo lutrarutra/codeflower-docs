@@ -13,6 +13,10 @@ network of its own: the app is its only way out, and lets it reach only
 
 Everything else is refused, and the app prints what it refused.
 
+With an [API key in config.yaml](/guides/sign-in/#api-keys-in-configyaml), Claude Code and Codex reach their API
+through the app's key proxy, which adds the key, with or without isolation. Isolation still matters for what else the
+agent could send out: see [prompt injection](/security/security-model/#prompt-injection-and-credentials).
+
 ```sh
 codeflower sandbox --isolate-network -p study42 -i ~/data/study42 -o ~/results/study42
 ```

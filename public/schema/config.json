@@ -25,6 +25,10 @@
             "description": "The reasoning effort `codeflower task` asks for (the agent's thought level, e.g. low, medium or high).",
             "type": "string"
           },
+          "key_proxy": {
+            "description": "False puts the API key into the sandbox, in the agent's files in the project, where the agent can read it. By default the app keeps it and adds it to the agent's requests (Claude Code and Codex; a Claude subscription token always goes into the sandbox).",
+            "type": "boolean"
+          },
           "model": {
             "description": "The model `codeflower task` asks the agent for, as the agent names it; the task stops when the agent has no such model.",
             "type": "string"

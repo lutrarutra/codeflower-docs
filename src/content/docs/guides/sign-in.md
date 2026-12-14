@@ -61,15 +61,36 @@ agents:
 
 - With `api_key` written in the file, config.yaml must not be readable by other users (`chmod 600`); code flower
   refuses it otherwise.
-- The key is written into the agent's own settings in the project. A subscription login already there is kept.
+- Claude Code's and Codex's keys stay **outside the sandbox**: the app adds the key to each of the agent's
+  requests, and the agent's own settings in the project hold only a placeholder, which works for that sandbox while
+  it runs. Set `key_proxy: false` for the agent to put the key into the project instead.
+- DeepSeek's key, and a Claude subscription token from `claude setup-token` (it starts with `sk-ant-oat`), are written
+  into the agent's own settings in the project. The app does not route requests with a subscription token:
+  Anthropic does not allow others to.
+- A subscription login already in the project is kept, and takes the place of the key: delete it (below) to use
+  the key.
 - OpenCode does not take a key from config.yaml, since a key alone does not say which provider it is for: sign in
   in the sandbox instead.
+
+## Which to choose
+
+An agent can read what is in its sandbox, and text it reads can try to take it over
+([prompt injection](/security/security-model/#prompt-injection-and-credentials)). So, safest first:
+
+1. **An API key in config.yaml** for Claude Code or Codex, with a spending limit at the provider. It never enters
+   the sandbox.
+2. **For a Claude subscription, a token from `claude setup-token`** as Claude Code's key. The agent can read it, but
+   it is one long-lived token, without the refresh token a sign-in keeps.
+3. **A sign-in in the sandbox.** The agent can read it, refresh token included.
+
+For your own data on your own machine a sign-in is fine. For data, repositories or web pages others wrote, use the
+first.
 
 ## Where logins are kept
 
 In the project's folder, in each agent's own files (e.g. `harness/claude` for Claude Code). Signing in once per
 project is enough for every later sandbox of that project, including [batch tasks](/guides/sandbox-run-task/#task).
-The agents never see your API keys as environment variables.
+The agents never get credentials as environment variables, but they can read the files of a sign-in.
 
 To sign a project out, delete that agent's folder in the project (e.g. `harness/claude`) while no sandbox of the
 project runs.
