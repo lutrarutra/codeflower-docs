@@ -21,17 +21,28 @@
             "description": "A file on this computer that holds the agent's API key.",
             "type": "string"
           },
+          "base_url": {
+            "description": "An OpenAI-compatible endpoint of your own (vLLM, Open WebUI, LiteLLM, …), for dsh and OpenCode, such as https://llm.example.org/v1. The key, if any, is for it.",
+            "type": "string"
+          },
           "effort": {
             "description": "The reasoning effort `codeflower task` asks for (the agent's thought level, e.g. low, medium or high).",
             "type": "string"
           },
           "key_proxy": {
-            "description": "False puts the API key into the sandbox, in the agent's files in the project, where the agent can read it. By default the app keeps it and adds it to the agent's requests (Claude Code and Codex; a Claude subscription token always goes into the sandbox).",
+            "description": "False puts the API key into the sandbox, in the agent's files or environment, where the agent can read it. By default the app keeps it and adds it to the agent's requests (a Claude subscription token, and a key for an OpenCode provider the proxy does not know, always go into the sandbox).",
             "type": "boolean"
           },
           "model": {
             "description": "The model `codeflower task` asks the agent for, as the agent names it; the task stops when the agent has no such model.",
             "type": "string"
+          },
+          "models": {
+            "description": "The endpoint's models to offer; without them, those its GET /models lists when the sandbox starts.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "options": {
             "additionalProperties": {
@@ -39,6 +50,10 @@
             },
             "description": "Other settings of the agent for `codeflower task`, by the ids the agent gives them (as with `--option ID=VALUE`).",
             "type": "object"
+          },
+          "provider": {
+            "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url.",
+            "type": "string"
           }
         },
         "type": "object"

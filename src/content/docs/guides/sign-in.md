@@ -57,28 +57,50 @@ agents:
     api_key_file: ~/.secrets/openai-key   # a file on this computer
   dsh:
     api_key: sk-…                          # or the key itself
+  opencode:
+    provider: openrouter                   # which of OpenCode's providers the key is for
+    api_key_env: OPENROUTER_API_KEY
 ```
+
+dsh and OpenCode can also use an OpenAI-compatible endpoint of your own, such as vLLM on your cluster, Open WebUI or
+LiteLLM:
+
+```yaml
+agents:
+  dsh:
+    base_url: https://llm.example.org/v1   # the endpoint's API, ending where /models and /chat/completions are
+    models: [qwen3-coder-30b]              # optional: else those its /models lists when the sandbox starts
+    api_key_env: CLUSTER_LLM_KEY           # optional: an endpoint may need no key
+```
+
+For dsh it takes the place of the endpoint saved in the Manage view while config.yaml names it, which stays as it
+is. For OpenCode, give `provider` too to name it (else it is `codeflower`), and choose the model as
+`codeflower/<model>`.
 
 - With `api_key` written in the file, config.yaml must not be readable by other users (`chmod 600`); code flower
   refuses it otherwise.
-- Claude Code's and Codex's keys stay **outside the sandbox**: the app adds the key to each of the agent's
-  requests, and the agent's own settings in the project hold only a placeholder, which works for that sandbox while
-  it runs. Set `key_proxy: false` for the agent to put the key into the project instead.
-- DeepSeek's key, and a Claude subscription token from `claude setup-token` (it starts with `sk-ant-oat`), are written
-  into the agent's own settings in the project. The app does not route requests with a subscription token:
-  Anthropic does not allow others to.
+- The agents' keys stay **outside the sandbox**: the app adds the key to each of the agent's requests, and the
+  agent gets only a placeholder, which works for that sandbox while it runs. Set `key_proxy: false` for the agent to
+  put the key into the sandbox instead.
+- For OpenCode this holds for `openrouter`, `anthropic`, `openai`, `deepseek`, `opencode` (OpenCode Zen) and an
+  endpoint of your own. A key for another of OpenCode's providers goes into the agent's environment, where it can
+  read it. Without `provider` or `base_url`, OpenCode does not take the key, since a key alone does not say which
+  provider it is for.
+- A Claude subscription token from `claude setup-token` (it starts with `sk-ant-oat`) is written into Claude Code's
+  settings in the project. The app does not route requests with a subscription token: Anthropic does not allow
+  others to.
 - A subscription login already in the project is kept, and takes the place of the key: delete it (below) to use
   the key.
-- OpenCode does not take a key from config.yaml, since a key alone does not say which provider it is for: sign in
-  in the sandbox instead.
+- An endpoint of your own is reached by the app, with the key, so with network isolation the sandbox does not need
+  to reach it; without a key the sandbox reaches it itself, and isolation allows its host.
 
 ## Which to choose
 
 An agent can read what is in its sandbox, and text it reads can try to take it over
 ([prompt injection](/security/security-model/#prompt-injection-and-credentials)). So, safest first:
 
-1. **An API key in config.yaml** for Claude Code or Codex, with a spending limit at the provider. It never enters
-   the sandbox.
+1. **An API key in config.yaml**, with a spending limit at the provider, or a model on your own endpoint. It never
+   enters the sandbox.
 2. **For a Claude subscription, a token from `claude setup-token`** as Claude Code's key. The agent can read it, but
    it is one long-lived token, without the refresh token a sign-in keeps.
 3. **A sign-in in the sandbox.** The agent can read it, refresh token included.

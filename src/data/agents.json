@@ -37,7 +37,8 @@
     "description": "DeepSeek, or any OpenAI-compatible endpoint, with an API key.",
     "credentialVariables": [
       "DEEPSEEK_API_KEY",
-      "CODEFLOWER_OPENAI_COMPAT_API_KEY"
+      "CODEFLOWER_OPENAI_COMPAT_API_KEY",
+      "CODEFLOWER_ENDPOINT_API_KEY"
     ],
     "providerHosts": [
       "api.deepseek.com"
@@ -52,7 +53,8 @@
       "OPENCODE_API_KEY",
       "ANTHROPIC_API_KEY",
       "OPENAI_API_KEY",
-      "OPENROUTER_API_KEY"
+      "OPENROUTER_API_KEY",
+      "CODEFLOWER_OPENCODE_API_KEY"
     ],
     "providerHosts": [
       "opencode.ai",
@@ -60,7 +62,8 @@
       "auth.openai.com",
       "chatgpt.com",
       "api.anthropic.com",
-      "openrouter.ai"
+      "openrouter.ai",
+      "api.deepseek.com"
     ],
     "costEstimate": true
   }
