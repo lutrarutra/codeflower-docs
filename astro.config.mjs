@@ -81,6 +81,10 @@ export default defineConfig({
           label: 'Remote access',
           items: ['guides/remote-access', 'guides/self-host-tunnel'],
         },
+        {
+          label: 'Gardener',
+          items: ['gardener/overview', 'gardener/set-up', 'gardener/configure', 'gardener/security'],
+        },
         { label: 'Security', items: ['security/security-model'] },
         {
           label: 'Reference',

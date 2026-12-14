@@ -34,6 +34,7 @@ It is built for (data) scientists, on workstations and on HPC clusters.
 | **The sandbox** | A container image (Docker, Podman or Apptainer) with the agents, Python (conda, uv), R, Node and code flower's tools. One per project and agent. |
 | **The VS Code extension** | Connects VS Code to sandboxes: chats, files and reports in tabs. Works over Remote-SSH. |
 | **The tunnel** | Optional. Lets a browser or phone reach the app on your computer from anywhere, end-to-end encrypted. |
+| **The gardener** | Optional. Runs agents on your GitHub repositories, from your own machine: scheduled tasks, issues and follow-ups become chats and pull requests. See [the gardener](/gardener/overview/). |
 | **storyteller** | The library the agent writes its reports with. |
 
 ## Words used in these docs
