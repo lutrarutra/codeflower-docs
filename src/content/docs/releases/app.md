@@ -7,6 +7,18 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.51.0
+
+*2026-12-14*
+
+- The agents' API keys from `config.yaml` stay outside the sandbox: the app keeps them and adds them to the agent's calls to its provider, and the sandbox gets only a placeholder for the run. The start says, for each agent, whether its key is kept outside or is in the sandbox where the agent can read it (sign-ins and subscription tokens). `agents.<id>.key_proxy: false` turns this off for one agent.
+- `agents.opencode.provider` says which provider OpenCode's key is for (`anthropic`, `openai`, `openrouter`, `deepseek` or `opencode` go through the app; for any other provider OpenCode knows, the key is in the sandbox). `agents.<id>.base_url` and `models` point OpenCode or DeepSeek Harness at an OpenAI-compatible endpoint of your own; with `--isolate-network`, its host is allowed.
+- Sandboxes run sandbox 0.49.0. The window has the changes of ui 0.53.0.
+
+:::note
+An image older than sandbox 0.49.0 gets no endpoint from the config, and the start says so: run `codeflower pull`.
+:::
+
 ## v0.50.1
 
 *2026-12-10*

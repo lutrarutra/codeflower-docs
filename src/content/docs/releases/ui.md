@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.0
+
+*2026-12-14*
+
+- The sign-in dialog says when DeepSeek Harness uses the endpoint from the app's config, so there is nothing to sign in to.
+
 ## v0.52.1
 
 *2026-12-10*

@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.42.2
+
+*2026-12-14*
+
+- The sign-in dialog says when DeepSeek Harness uses the endpoint from the app's config, as in ui 0.53.0.
+
 ## v0.42.1
 
 *2026-12-10*

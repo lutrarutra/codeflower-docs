@@ -7,6 +7,18 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.49.0
+
+*2026-12-14*
+
+- API keys from the app's config stay outside the sandbox: Claude Code, Codex, OpenCode and DeepSeek Harness get only a placeholder, worthless outside the run, and call their provider through the app, which adds the real key. Text that takes the agent over (prompt injection) can no longer read the key and send it out.
+- OpenCode takes a key from the config for the provider you name, or an OpenAI-compatible endpoint of your own; DeepSeek Harness can also use an endpoint of your own, with its models listed from it.
+- `claude`, `codex` and `opencode` typed in the chat's shell terminal use the same key through the app.
+- A placeholder left in a project by an earlier run is removed when the config no longer has a key for that agent.
+- A task sent as `/goal` no longer keeps Claude Code pursuing the goal during the wrap-up turn.
+- Agents check the project's environments before installing, and no longer create a conda environment over one another chat may use.
+- The chat page has the changes of ui 0.53.0.
+
 ## v0.48.1
 
 *2026-12-10*
