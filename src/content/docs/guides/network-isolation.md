@@ -42,7 +42,8 @@ example.org:8443     # example.org on port 8443 only
 
 Presets cover the services analyses most often need: package indexes (`@pypi`, `@conda`, `@cran`,
 `@bioconductor`, `@npm`), model hubs (`@huggingface`), `@github`, and public databases (`@ncbi`, `@ensembl`,
-`@uniprot`, `@ebi`). See [all presets and their hosts](/reference/allowlist-presets/).
+`@uniprot`, `@ebi`). `@captcha` lets captchas load in a chat's browser, so you can solve one when the agent
+hands you the browser. See [all presets and their hosts](/reference/allowlist-presets/).
 
 :::caution
 Every host you allow is also a place the agent could send your data to. Prefer hosts that only serve

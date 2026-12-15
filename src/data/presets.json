@@ -108,5 +108,17 @@
       "api.biorxiv.org",
       "www.biorxiv.org"
     ]
+  },
+  {
+    "name": "captcha",
+    "description": "captchas in a chat's browser: Cloudflare Turnstile, reCAPTCHA, hCaptcha",
+    "hosts": [
+      "challenges.cloudflare.com",
+      "www.google.com",
+      "www.gstatic.com",
+      "www.recaptcha.net",
+      "hcaptcha.com",
+      "*.hcaptcha.com"
+    ]
   }
 ]

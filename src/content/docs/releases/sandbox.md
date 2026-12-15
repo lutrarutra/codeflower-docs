@@ -7,6 +7,15 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.51.0
+
+*2026-12-15*
+
+- Claude Code moves to Agent SDK 0.3.341 (Claude Code 2.1.341, ACP adapter 0.117.1). A message you send now while Claude works no longer cuts its reply off: Claude reads it at its next step, and a command it is running still moves to the background so it reads the message at once. Auto mode asks you about an action it cannot check instead of refusing it, a forked chat starts in its source chat's permission mode, and a refused request or API key is reported as such instead of as a sign-out. `/clear` is refused, and plan approval no longer offers to clear the context. In the accept-edits mode, Claude now asks before `mv`.
+- Codex moves to 0.177.4 (ACP adapter 2.15.0): Ultrafast mode, quota meters labelled by their window, and more reliable resuming and sign-in.
+- Antigravity moves to 1.5.31: chats no longer hang when the sign-in is renewed, `/usage` shows context and quota, and each model family starts at its own default effort.
+- While you have a chat's browser, the agent's connection to it is closed until you hand it back. On an isolated network, when the agent hands you the browser and captchas cannot load there, it says so and asks you to add `@captcha` to the allowlist.
+
 ## v0.50.0
 
 *2026-12-15*

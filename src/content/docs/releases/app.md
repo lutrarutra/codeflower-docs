@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.0
+
+*2026-12-15*
+
+- The `@captcha` allowlist preset lets the captchas of Cloudflare Turnstile, reCAPTCHA and hCaptcha load in a chat's browser on an isolated network, so you can solve one when the agent hands you the browser.
+- Sandboxes run sandbox 0.51.0: Claude Code 2.1.341, Codex 0.177.4 and Antigravity 1.5.31.
+
 ## v0.52.0
 
 *2026-12-15*
