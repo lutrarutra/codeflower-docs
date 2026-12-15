@@ -3,7 +3,7 @@ title: code flower
 description: AI agents for data analysis, in a sandbox that sees only the folders you give it, on your computer or an HPC cluster.
 template: splash
 hero:
-  tagline: Let Claude Code, Codex, DeepSeek Harness or OpenCode analyse your data, in a container that sees only the folders you give it. On your computer, on a cluster, and from your phone.
+  tagline: Let Claude Code, Codex, DeepSeek Harness, OpenCode or Antigravity analyse your data, in a container that sees only the folders you give it. On your computer, on a cluster, and from your phone.
   actions:
     - text: Get started
       link: /start/introduction/
@@ -13,30 +13,16 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
-
-<CardGrid>
-  <Card title="Safe by default" icon="seti:lock">
-    The agent runs only inside a container. It sees only the folders you mount, and your data can be
-    mounted read-only. Cut its network down to an allowlist when you need to.
-  </Card>
-  <Card title="Your agent, your login" icon="puzzle">
-    Claude Code, Codex, DeepSeek Harness or OpenCode, signed in with your own subscription or an API key.
-  </Card>
-  <Card title="Where your data is" icon="laptop">
-    Docker or Podman on a workstation, Apptainer on an HPC cluster as a Slurm job. Same commands everywhere.
-  </Card>
-  <Card title="Reports, not just chats" icon="document">
-    The agent writes its findings as interactive HTML reports you can comment on, and keeps your
-    project's environment for next time.
-  </Card>
-</CardGrid>
+import { CardGrid } from '@astrojs/starlight/components';
+import PathCard from '../../components/PathCard.astro';
 
 ## Pick your path
 
 <CardGrid>
-  <LinkCard title="On my computer, with the app window" href="/start/quickstart-app/" description="Start a sandbox with a few clicks and chat in the browser." />
-  <LinkCard title="From the terminal and VS Code" href="/start/quickstart-vscode/" description="codeflower sandbox, then chat in VS Code." />
-  <LinkCard title="On an HPC cluster" href="/guides/hpc/" description="Apptainer, Slurm jobs, offline compute nodes." />
-  <LinkCard title="From my phone, anywhere" href="/guides/remote-access/" description="Pair a browser through the end-to-end encrypted tunnel." />
+  <PathCard title="On my computer, in the browser" href="/start/quickstart/" description="One command starts a sandbox on your data; chat with it in the browser." icon="terminal" />
+  <PathCard title="With the app window" href="/start/quickstart-app/" description="Start sandboxes with a few clicks and keep them all in one window." icon="window" />
+  <PathCard title="From the terminal and VS Code" href="/start/quickstart-vscode/" description="codeflower sandbox, then chat in VS Code." icon="code" />
+  <PathCard title="On an HPC cluster" href="/guides/hpc/" description="Apptainer, Slurm jobs, offline compute nodes." icon="cluster" />
+  <PathCard title="From my phone, anywhere" href="/guides/remote-access/" description="Pair a browser through the end-to-end encrypted tunnel." icon="phone" />
+  <PathCard title="From GitHub issues, with the gardener" href="/gardener/overview/" description="Control a sandboxed agent from your repository's issues: label one, and it opens a pull request." icon="sprout" />
 </CardGrid>

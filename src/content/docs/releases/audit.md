@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.5.0
+
+*2026-12-15*
+
+- An audit run in an Antigravity chat records the chat's agent and model and seals its transcript, as in Claude Code and Codex.
+
 ## v0.4.1
 
 *2026-12-10*

@@ -1,0 +1,21 @@
+---
+// One of the diagrams of where code flower runs, as a figure on a page.
+import Computer from './diagrams/Computer.astro';
+import Cluster from './diagrams/Cluster.astro';
+import Gardener from './diagrams/Gardener.astro';
+import './diagrams/diagram.css';
+
+interface Props {
+  name: 'computer' | 'cluster' | 'gardener';
+  caption?: string;
+}
+
+const diagrams = { computer: Computer, cluster: Cluster, gardener: Gardener };
+const { name, caption } = Astro.props;
+const Drawing = diagrams[name];
+---
+
+<figure class="cf-figure not-content">
+  <div class="frame"><Drawing /></div>
+  {caption && <figcaption set:html={caption} />}
+</figure>

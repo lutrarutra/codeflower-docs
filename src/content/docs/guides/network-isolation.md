@@ -9,18 +9,18 @@ network of its own: the app is its only way out, and lets it reach only
 - its **agent's service** (e.g. Anthropic's or OpenAI's API, for the agent to work at all),
 - the image provider's API, when [image generation](/guides/skills-and-icons/#generating-icons) is configured,
 - the hosts of [MCP servers](/guides/mcp/) at a URL,
-- the host of the agent's [endpoint of your own](/guides/sign-in/#api-keys-in-configyaml) (`base_url`), when it has
+- the host of the agent's [endpoint of your own](/guides/sign-in/#endpoints-of-your-own) (`base_url`), when it has
   one,
 - and the hosts in the project's **allowlist file**.
 
 Everything else is refused, and the app prints what it refused.
 
-With an [API key in config.yaml](/guides/sign-in/#api-keys-in-configyaml), the agent reaches its API, or your own
+With an [API key in config.yaml](/guides/authentication/#api-keys), the agent reaches its API, or your own
 endpoint, through the app's key proxy, which adds the key, with or without isolation. Isolation still matters for what else the
 agent could send out: see [prompt injection](/security/security-model/#prompt-injection-and-credentials).
 
 ```sh
-codeflower sandbox --isolate-network -p study42 -i ~/data/study42 -o ~/results/study42
+codeflower sandbox --create --continue study42 --isolate-network -i ~/data/study42 -o ~/results/study42
 ```
 
 In the app's window, tick *Isolate the network* when starting. `isolate_network: true` in

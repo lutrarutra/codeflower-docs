@@ -161,6 +161,6 @@ the chat's running watches. Click it to list them, with each one's command, cond
 A watch also ends on its own when its command fails three times in a row, or after its time limit (a day unless
 the agent asks for longer). The agent is told either way. Watches stop when the sandbox stops.
 
-In Roots, the project's map of ideas, a watch can be one of an idea's needs: the idea shows as blocked, with the
+In [Roots](/guides/roots/), the project's map of ideas, a watch can be one of an idea's needs: the idea shows as blocked, with the
 eye icon and what it waits for, and becomes active again when the watch's condition holds. Click the need in the
 idea's panel to open the watch's output.

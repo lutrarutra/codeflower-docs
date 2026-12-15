@@ -40,6 +40,35 @@ ends.
 Text files open in an editor. Save writes them back into the sandbox, into the workspace or a read-write folder. If
 the agent changed the file since you started editing, you choose: *Load theirs* or *Keep mine*.
 
+## Attaching files to a message
+
+Give the agent a file with your message, in the app's window or in VS Code:
+
+- **paste** it into the message box: a screenshot, or files copied in your file manager (a pasted screenshot is
+  named `pasted-` with the date and time)
+- **drop** files onto the message box
+- the **paperclip** beside the box: click to choose files, <kbd>Shift</kbd>+click to choose a folder
+
+The files upload when you send the message, into the workspace's `attachments/` folder. A name that is taken gets
+a number (`data-1.csv`), so nothing is overwritten, and a folder keeps its structure. The agent gets your message
+and the path of each file, which it opens like any other file. With no text, the message says *I attached this
+file.*
+
+Up to 1,000 files at once, each up to 1 GB. Hidden files (names starting with `.`) are left out. Attaching needs a
+live chat, and is off while the box is in [shell mode](/guides/chatting/#shell-commands).
+
+### When the agent asks for files
+
+The agent can ask you for files it cannot get itself, such as a dataset behind a login. A dialog, *The agent asks
+for files* (or *for a folder*), says what it needs and why, with links where you can download them. Drop the files
+there or choose them, then *Upload*. They go to `attachments/`, and the agent goes on with their paths.
+
+- *Decline* tells the agent you will not send them.
+- *Later* leaves the request as a card in the chat, to answer when you have the files.
+
+Nothing is uploaded without you choosing it. In an unattended [task](/guides/sandbox-run-task/#task) nobody can
+answer, so the agent is told so at once.
+
 ## Uploading and downloading
 
 In the app's window, a sandbox's *Files* lists its folders: the workspace, then Inputs, Outputs, Code and Skills.

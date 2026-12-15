@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.52.0
+
+*2026-12-15*
+
+- Antigravity (Google's Gemini models) runs in every sandbox, next to Claude Code, Codex, DeepSeek Harness and OpenCode. Google's terms do not allow passing its CLI on, so `codeflower pull`, the window's image download and the first start download the release the image names and check it, as for Claude Code. Sign in with a personal Google account in the sandbox, or set `agents.antigravity.api_key_env` to a Gemini API key, which stays outside the sandbox. Its telemetry is off unless `agents.antigravity.telemetry: true`. `codeflower tui` opens its terminal UI; `codeflower attach` does not, since that UI cannot share a chat.
+- A project's `NAME.sandbox.yaml` can have its own `agents:` block, in the form of `config.yaml`'s, for example the project's own API key. A key comes with what it is for (provider, endpoint, models); model, effort, options and telemetry replace the config's one by one. Every start of the project uses it, the key stays outside the sandbox, and the start says which keys came from the project's settings.
+- Sandboxes run sandbox 0.50.0, and `codeflower audit` is codeflower-audit 0.5.0.
+
 ## v0.51.0
 
 *2026-12-14*

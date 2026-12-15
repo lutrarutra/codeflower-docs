@@ -1,7 +1,7 @@
 {
   "clientPort": "7720",
   "image": "ghcr.io/lutrarutra/codeflower-sandbox",
-  "imageTag": "0.49.0",
+  "imageTag": "0.50.0",
   "tunnelURL": "https://tunnels.codeflower.app",
-  "version": "v0.51.0"
+  "version": "v0.52.0"
 }

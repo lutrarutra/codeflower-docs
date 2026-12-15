@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.9.0
+
+*2026-12-15*
+
+- A report written in an Antigravity chat names the agent and model in its footer, as Claude Code's and Codex's do.
+
 ## v0.8.0
 
 *2026-12-10*

@@ -1,17 +1,18 @@
 ---
 title: The agent's terminal UI
-description: Work with Claude Code, Codex or OpenCode in their own terminal UI, on a chat the page and VS Code follow, or in a sandbox of its own.
+description: Work with Claude Code, Codex, OpenCode or Antigravity in their own terminal UI, on a chat the page and VS Code follow, or in a sandbox of its own.
 ---
 
-Claude Code, Codex and OpenCode have terminal UIs of their own. code flower can run them in a sandbox, in your
-terminal, in two ways:
+Claude Code, Codex, OpenCode and Antigravity have terminal UIs of their own. code flower can run them in a sandbox,
+in your terminal, in two ways:
 
 | Command | What it does |
 | --- | --- |
 | [`codeflower attach`](/reference/cli/codeflower-attach/) | opens a chat of a running sandbox in the agent's terminal UI; the [app's window](/guides/app-window/) and [VS Code](/guides/vscode/) follow the chat as it goes |
 | [`codeflower tui`](/reference/cli/codeflower-tui/) | starts a sandbox that only runs the agent's terminal UI, in this terminal, and ends with it |
 
-DeepSeek Harness has no terminal UI.
+DeepSeek Harness has no terminal UI. Antigravity's works only with `codeflower tui`: it cannot share a chat with
+the page and VS Code, so `codeflower attach` does not offer it.
 
 ## Open a chat in the terminal
 
@@ -94,6 +95,7 @@ codeflower tui --agent claude --input ~/data/study42
 codeflower tui --agent codex --project study42 --continue     # the last chat again
 codeflower tui --agent opencode --project study42 --resume    # choose a chat
 codeflower tui --agent claude --project study42 --resume=3f2a…
+codeflower tui --agent antigravity --project study42
 ```
 
 `codeflower tui` is for quick work in the terminal: a sandbox with the agent's terminal UI and nothing else. There
@@ -105,10 +107,14 @@ the terminal UI (`/exit`, or <kbd>Ctrl</kbd>+<kbd>C</kbd> the way the agent take
 - **Signing in.** Sign in in the terminal UI itself, e.g. Claude Code's `/login`. The login is kept in the project,
   so the project's other sandboxes are signed in too.
 - **Your chats.** They are the agent's own, kept in the project: `--continue` opens the last one, `--resume` a list
-  or one by id (`--resume=ID`). When the terminal UI ends, code flower prints the command that opens the chat
+  or one by id (`--resume=ID`). Antigravity has no list to choose from: `--resume` alone starts a new chat there,
+  and `agy conversations list` in the sandbox's shell lists the ids, including those of the page's chats. When the terminal UI ends, code flower prints the command that opens the chat
   again, with your folders and its id. They are not in the chat list of the page or VS Code.
-- **From your config.** Claude Code gets the [MCP servers](/guides/mcp/) from your config; Codex and OpenCode do not
-  yet. Plugins and an API key from your config work for all three.
+- **From your config.** Claude Code gets the [MCP servers](/guides/mcp/) from your config; Codex, OpenCode and
+  Antigravity do not yet. Plugins and an API key from your config work for all of them.
+- **Antigravity's telemetry.** The page's chats start it with `--disable-telemetry`; its terminal UI follows the
+  setting in its `/config`. Its first start asks first, with the box that lets Google use your chats already
+  ticked (see [sign-in](/guides/sign-in/#antigravity-and-googles-terms)).
 - **Not here.** There is nothing to show files in: use `codeflower sandbox` and `codeflower attach` for that.
 
 ## Troubleshooting

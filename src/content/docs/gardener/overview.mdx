@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import Diagram from '../../../components/Diagram.astro';
+
 The **gardener** (`codeflower-gardener`) runs coding agents on your GitHub repositories, in code flower
 sandboxes on a machine of yours. It is a program of its own, next to the app: you run
 `codeflower-gardener serve` once, it takes your GitHub App's webhooks, and it starts the agents.
@@ -21,10 +23,13 @@ People review and merge: the gardener never merges.
 
 Every issue and every scheduled run is a chat in the repository's code flower project, named
 `gardener-OWNER-NAME`. Open it in [VS Code](/guides/vscode/) or the [app's window](/guides/app-window/) to read
-along, or to take over. The agent is Claude Code, Codex, DeepSeek Harness or OpenCode, with an API key, a
-subscription, or a model on an OpenAI-compatible endpoint of your own.
+along, or to take over. The agent is Claude Code, Codex, DeepSeek Harness, OpenCode or Antigravity, with an API
+key, a subscription, or a model on an OpenAI-compatible endpoint of your own. For Antigravity, use a Gemini API key: its
+sign-in works, but is likely against Google's terms in a gardener.
 
 ## How a run works
+
+<Diagram name="gardener" caption="The gardener runs on a machine of yours. The sandbox never gets a GitHub token: the gardener pushes the agent's work itself." />
 
 1. GitHub sends the gardener a webhook: a label, a mention, a review. Scheduled tasks start on their own.
 2. The gardener checks that the person may start runs (see [Who may start runs](/gardener/configure/#who-may-start-runs)),
@@ -43,7 +48,7 @@ The sandbox never gets a GitHub token: the gardener holds every credential that 
 
 - A Linux machine (WSL works) or a Mac with Docker or Podman, which stays on.
 - The [code flower app](/start/install/) on the `PATH`: 0.51.0 or later for OpenCode, or for DeepSeek Harness on an
-  endpoint of your own.
+  endpoint of your own; 0.52.0 or later for Antigravity.
 - The [GitHub CLI](https://cli.github.com) (`gh`), signed in as an admin of the repository.
 - An `https://` address GitHub can reach the machine at, which a tunnel gives without opening a port.
 

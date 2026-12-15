@@ -49,7 +49,7 @@ The orchestrator has none of Claude Code's tools for files or commands. With eac
   asked or claims what a failed command didn't produce.
 
 It can also answer the executor's questions, see the sandbox's resources, keep the plan and its decisions in
-Roots, the project's map of ideas, and write the report, which the executor builds and then checks claim by claim against
+[Roots](/guides/roots/), the project's map of ideas, and write the report, which the executor builds and then checks claim by claim against
 the data until the two agree. When an answer concludes a piece of analysis, the executor rechecks its numbers
 against the data before the orchestrator sends it to you; quick answers skip that.
 

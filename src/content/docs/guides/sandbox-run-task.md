@@ -16,7 +16,7 @@ All three take the same [folders and project](/guides/projects-and-folders/) fla
 ## sandbox
 
 ```sh
-codeflower sandbox -p study42 -i ~/data/study42 -o ~/results/study42
+codeflower sandbox --create --continue study42 -i ~/data/study42 -o ~/results/study42
 ```
 
 Prints the `codeflower://` address to paste into VS Code or the app's window, and keeps running until
@@ -32,14 +32,14 @@ unencrypted. Other sandboxes use TLS, but a browser cannot check a certificate t
 is meant for a TLS reverse proxy in front, or for `ssh -L`. With an SSH tunnel:
 
 ```sh
-codeflower sandbox --server --host 127.0.0.1 --port 8800 -p study42   # on the server
-ssh -L 8800:127.0.0.1:8800 server.example.org                             # on your computer
+codeflower sandbox --continue study42 --server --host 127.0.0.1 --port 8800   # on the server
+ssh -L 8800:127.0.0.1:8800 server.example.org                              # on your computer
 ```
 
 then open the printed link with `localhost:8800`. Behind nginx with a certificate for `chat.example.org`:
 
 ```sh
-codeflower sandbox --server --host 127.0.0.1 --port 8800 --advertise-host chat.example.org -p study42
+codeflower sandbox --continue study42 --server --host 127.0.0.1 --port 8800 --advertise-host chat.example.org
 ```
 
 ```nginx
@@ -114,7 +114,7 @@ A continued task keeps its project, agent, folders, network and report settings.
 | 1 | any other error |
 
 :::tip[Sign in first]
-A batch job cannot answer a sign-in. Run `codeflower sandbox -p PROJECT` once, sign in, and every task of
+A batch job cannot answer a sign-in. Run `codeflower sandbox --create --continue PROJECT` once, sign in, and every task of
 that project is signed in. In an interactive terminal, `task` can sign in by itself when needed.
 :::
 

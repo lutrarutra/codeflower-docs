@@ -133,6 +133,8 @@ write('versions.json', {
     codexAcp: runtimes['@agentclientprotocol/codex-acp'],
     dsh: runtimes['@deepseek-ai/dsh'],
     opencode: runtimes['opencode-linux-x64-baseline'],
+    // Downloaded by the app at the release the image names, never in the image.
+    antigravity: /ARG ANTIGRAVITY_VERSION=([\w.-]+)/.exec(dockerfile)?.[1],
   },
 });
 console.log(`site-gen: wrote agents, actions, extension and versions to ${out}`);

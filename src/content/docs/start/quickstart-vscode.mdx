@@ -2,7 +2,7 @@
 title: 'Quickstart: terminal and VS Code'
 description: Start a sandbox from the command line and chat with it in VS Code.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -15,10 +15,13 @@ import { Steps } from '@astrojs/starlight/components';
 
 2. **Start a sandbox** for a project, with your data read-only and a folder for results:
    ```sh
-   codeflower sandbox -p study42 \
+   codeflower sandbox --create --continue study42 \
      --input ~/data/study42 --output ~/results/study42
    ```
-   Every agent runs in it: Claude Code, Codex, DeepSeek Harness and OpenCode. The sandbox prints its address:
+   `--create --continue` starts the project `study42` new the first time, and as it was saved every time after: the
+   same command always works. See [Your first sandbox](/start/quickstart/#the-parameters).
+   Every agent runs in it: Claude Code, Codex, DeepSeek Harness, OpenCode and
+   Antigravity. The sandbox prints its address:
    ```
    codeflower://127.0.0.1:41234?token=…
    ```

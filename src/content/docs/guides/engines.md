@@ -51,11 +51,13 @@ sandbox or container uses (running or stopped), images a project's saved setting
 config.yaml or `CODEFLOWER_IMAGE`/`CODEFLOWER_IMAGE_TAG` choose, and anything newer than the app's release. With
 Podman it also reviews the saved copies in the image folder. `--engine` picks the engine, as for `pull`.
 
-### Claude Code
+### Claude Code and Antigravity
 
-Claude Code's license does not allow passing it on in an image, so the app downloads the version the image needs
-from npm, into `agents` next to the image folder (`~/codeflower/agents`, or `CODEFLOWER_AGENTS_DIR`), and mounts it read-only into the sandbox.
-`codeflower pull` downloads it too.
+The licenses of Claude Code and Antigravity do not allow passing them on in an image, so the app downloads the
+version the image needs (Claude Code from npm, Antigravity from Google, checked against the hash the image names) into
+`agents` next to the image folder (`~/codeflower/agents`, or `CODEFLOWER_AGENTS_DIR`), and mounts it read-only into the
+sandbox. `codeflower pull` downloads them too. A sandbox that cannot download one starts without that agent, unless
+it is the only agent the sandbox runs.
 
 ## Resources
 
@@ -68,7 +70,7 @@ tells the agent how long it has; it is not enforced. The agent sees all of this 
 `--env` sets a variable in the sandbox, on every engine. Give it once per variable:
 
 ```sh
-codeflower sandbox -p study42 --env HF_HOME=/data/output/study42/hf --env WANDB_API_KEY
+codeflower sandbox --continue study42 --env HF_HOME=/data/output/study42/hf --env WANDB_API_KEY
 ```
 
 - `NAME=VALUE` sets it to that value.
@@ -96,7 +98,7 @@ and code flower gives each engine its own equivalent, so a project means the sam
 | `--add-host HOST:IP`, `--dns IP` | ✓ | ✓ | not applied |
 
 ```sh
-codeflower sandbox -p study42 --engine-args '--gpus all --shm-size 8g'
+codeflower sandbox --continue study42 --engine-args '--gpus all --shm-size 8g'
 ```
 
 - A flag an engine cannot apply is left out with a note, and the sandbox still starts, so a project saved on

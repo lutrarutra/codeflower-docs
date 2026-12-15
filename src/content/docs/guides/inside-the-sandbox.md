@@ -13,8 +13,8 @@ The sandbox image is Debian with:
 - command-line tools: jq, less, file, xxd, wget, rsync, tree, ncdu, sqlite3, bc, time, pigz, GNU parallel, tmux,
   htop, lsof, strace, ping, dig, nc, and the editors nano and vim-tiny (`vi`, `vim`)
 - the system libraries common R packages need: HDF5, GLPK, GSL, cairo, udunits, SQLite and PostgreSQL
-- the agents: Claude Code (downloaded by the app, see [Container engines](/guides/engines/#claude-code)), Codex,
-  DeepSeek Harness and OpenCode
+- the agents: Codex, DeepSeek Harness and OpenCode, and Claude Code and Antigravity, which the app downloads (see
+  [Container engines](/guides/engines/#claude-code-and-antigravity)); `agy` starts Antigravity in a terminal
 - [storyteller](/guides/reports/), for reports
 
 GPU tooling and other native libraries are not in the image: the agent installs what an analysis needs.

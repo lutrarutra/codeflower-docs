@@ -19,7 +19,8 @@ mcp_servers:
 
 ## A command in the sandbox
 
-The command runs **inside the sandbox** (stdio), so it must be installed there:
+The command runs **inside the sandbox** (stdio), so it must be installed there. Antigravity takes only servers at a
+URL, over http, and does not get these:
 
 ```yaml
 mcp_servers:

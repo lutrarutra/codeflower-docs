@@ -66,5 +66,25 @@
       "api.deepseek.com"
     ],
     "costEstimate": true
+  },
+  {
+    "id": "antigravity",
+    "name": "Antigravity",
+    "description": "Google's Gemini models. Sign in with a personal Google account or use a Gemini API key.",
+    "credentialVariables": [
+      "GEMINI_API_KEY",
+      "GOOGLE_API_KEY",
+      "GOOGLE_APPLICATION_CREDENTIALS"
+    ],
+    "providerHosts": [
+      "daily-cloudcode-pa.googleapis.com",
+      "cloudcode-pa.googleapis.com",
+      "aicode.googleapis.com",
+      "www.googleapis.com",
+      "oauth2.googleapis.com",
+      "generativelanguage.googleapis.com",
+      "lh3.googleusercontent.com"
+    ],
+    "costEstimate": false
   }
 ]

@@ -1,0 +1,305 @@
+---
+// The home page's diagrams of where code flower runs, as a carousel that moves
+// on by itself: each dot fills while its slide shows. It stops while the
+// pointer or focus is in it, when the reader picks a slide, and never starts
+// for readers who reduce motion.
+import Computer from './diagrams/Computer.astro';
+import Cluster from './diagrams/Cluster.astro';
+import Gardener from './diagrams/Gardener.astro';
+import './diagrams/diagram.css';
+
+const slides = [
+  {
+    id: 'computer',
+    title: 'On your computer',
+    text: 'Every way in reaches the same sandbox, which sees only the folders you give it.',
+    href: '/start/quickstart/',
+    link: 'Your first sandbox',
+    Drawing: Computer,
+  },
+  {
+    id: 'cluster',
+    title: 'On an HPC cluster',
+    text: 'The sandbox runs as a Slurm job on a compute node; you work from the login node, or from your phone.',
+    href: '/guides/hpc/',
+    link: 'HPC clusters',
+    Drawing: Cluster,
+  },
+  {
+    id: 'gardener',
+    title: 'From GitHub',
+    text: 'The gardener turns an issue into a task in a sandbox, and the task into a pull request.',
+    href: '/gardener/overview/',
+    link: 'The gardener',
+    Drawing: Gardener,
+  },
+];
+---
+
+<section class="cf-carousel not-content" aria-roledescription="carousel" aria-label="Where code flower runs" data-seconds="9">
+  <div class="track" tabindex="0">
+    {
+      slides.map(({ id, title, text, href, link, Drawing }, i) => (
+        <figure class="slide" id={`runs-${id}`} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${title}`}>
+          <div class="frame">
+            <Drawing />
+          </div>
+          <figcaption>
+            <strong>{title}.</strong> {text} <a href={href}>{link}</a>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="controls">
+    <button type="button" class="step" data-step="-1" aria-label="Previous diagram">‹</button>
+    <div class="dots">
+      {
+        slides.map(({ title }, i) => (
+          <button type="button" class="dot" data-index={i} aria-label={`Show ${title}`}>
+            <span class="label">{title}</span>
+            <span class="bar"><span class="fill" /></span>
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="play" aria-label="Pause">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10" /><path class="resume" d="M5 3l8 5-8 5z" /></svg>
+    </button>
+    <button type="button" class="step" data-step="1" aria-label="Next diagram">›</button>
+  </div>
+</section>
+
+<style>
+  .cf-carousel {
+    margin: 0;
+  }
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: 1rem;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track:focus-visible {
+    outline: 2px solid var(--cf-indigo);
+    outline-offset: 4px;
+  }
+  /* Every slide is as tall as the tallest: the frame takes the rest, with its
+     diagram in the middle, so the captions line up. */
+  .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+  .frame {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--cf-muted);
+  }
+  figcaption strong {
+    color: var(--cf-ink);
+  }
+  figcaption a {
+    color: var(--sl-color-text-accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .dots {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+  }
+  button {
+    font: inherit;
+    color: var(--cf-ink);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--cf-indigo);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  .dot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding: 0.375rem 0;
+    text-align: start;
+  }
+  .label {
+    font-size: var(--sl-text-sm);
+    color: var(--cf-muted);
+  }
+  .dot[aria-current='true'] .label {
+    color: var(--cf-ink);
+    font-weight: 600;
+  }
+  .bar {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cf-line);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--cf-indigo);
+  }
+  .step,
+  .play {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cf-line);
+    border-radius: 999px;
+    background: var(--cf-card);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .play svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .play .resume,
+  .cf-carousel.paused .play .pause {
+    display: none;
+  }
+  .cf-carousel.paused .play .resume {
+    display: inline;
+    fill: currentColor;
+  }
+  @media (max-width: 600px) {
+    .label {
+      display: none;
+    }
+    .dot {
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.cf-carousel')) {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    const play = root.querySelector<HTMLButtonElement>('.play')!;
+    const duration = Number(root.dataset.seconds || 9) * 1000;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let current = 0;
+    let elapsed = 0;
+    let last = 0;
+    // Stopped by the reader (the pause button, or picking a slide), or for now
+    // (the pointer or focus is in the carousel, or the page is hidden).
+    let stopped = reduce.matches;
+    let held = false;
+
+    const show = (index: number, smooth = true) => {
+      current = (index + slides.length) % slides.length;
+      track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+      mark();
+    };
+    const mark = () => {
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-current', String(i === current));
+        const fill = dot.querySelector<HTMLElement>('.fill')!;
+        fill.style.width = i < current ? '100%' : i > current ? '0' : `${Math.min(100, (elapsed / duration) * 100)}%`;
+      });
+      root.classList.toggle('paused', stopped);
+      play.setAttribute('aria-label', stopped ? 'Play' : 'Pause');
+    };
+    const tick = (now: number) => {
+      if (last && !stopped && !held) {
+        elapsed += now - last;
+        if (elapsed >= duration) {
+          elapsed = 0;
+          show(current + 1);
+        }
+        mark();
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    };
+
+    // Picking a slide stops the timer on it, as the reader is looking.
+    const pick = (index: number) => {
+      stopped = true;
+      elapsed = 0;
+      show(index);
+    };
+    dots.forEach((dot, i) => dot.addEventListener('click', () => pick(i)));
+    root.querySelectorAll<HTMLButtonElement>('.step').forEach((button) =>
+      button.addEventListener('click', () => pick(current + Number(button.dataset.step))),
+    );
+    play.addEventListener('click', () => {
+      stopped = !stopped;
+      if (!stopped && elapsed >= duration) elapsed = 0;
+      mark();
+    });
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        pick(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    // A swipe or scroll by the reader moves the current slide with it.
+    let settle = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        if (index !== current) {
+          current = index;
+          elapsed = 0;
+          mark();
+        }
+      }, 120);
+    });
+
+    const hold = () => {
+      held = root.matches(':hover') || root.contains(document.activeElement) || document.hidden;
+    };
+    root.addEventListener('pointerenter', hold);
+    root.addEventListener('pointerleave', () => requestAnimationFrame(hold));
+    root.addEventListener('focusin', hold);
+    root.addEventListener('focusout', () => requestAnimationFrame(hold));
+    document.addEventListener('visibilitychange', hold);
+    reduce.addEventListener('change', () => {
+      if (reduce.matches) stopped = true;
+      mark();
+    });
+
+    mark();
+    requestAnimationFrame(tick);
+  }
+</script>

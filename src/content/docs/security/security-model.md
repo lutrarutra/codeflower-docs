@@ -17,7 +17,7 @@ The agent runs only inside a container, as your own user (not root), and sees:
   [network isolation](/guides/network-isolation/)
 
 It does not see the rest of your files, your home folder, or your environment variables. The agents' API keys from
-config.yaml stay with the app, which adds them to the agent's requests; the other credentials are in the sandbox,
+config.yaml and the projects' settings stay with the app, which adds them to the agent's requests; the other credentials are in the sandbox,
 where the agent can read them (see [below](#prompt-injection-and-credentials)).
 
 What remains possible: anything with the mounted data and the network it has. Mount only what the task needs, mount
@@ -37,15 +37,16 @@ What it could find:
 
 | Credential | Where it is | Readable by the agent |
 | --- | --- | --- |
-| An agent's API key in config.yaml, also for an endpoint of your own | with the app, which adds it to the agent's requests | no: the sandbox has a placeholder that works only for it, while it runs |
+| An agent's API key in config.yaml or a project's settings, also for an endpoint of your own | with the app, which adds it to the agent's requests | no: the sandbox has a placeholder that works only for it, while it runs |
 | An OpenCode key for a provider other than OpenRouter, Anthropic, OpenAI, DeepSeek or OpenCode Zen | OpenCode's environment | yes |
 | A Claude subscription token (`claude setup-token`) in config.yaml | Claude Code's settings in the project | yes, one long-lived token |
-| A sign-in made in the sandbox | the agent's files in the project (`harness/`) | yes, with its refresh token |
+| A sign-in made in the sandbox | the agent's files in the project (`harness/`; Antigravity: `home/.gemini/`) | yes, with its refresh token |
 | Keys typed into a sign-in or the Manage view, MCP servers' secrets | the project, or the agent's sessions | yes |
 
 A provider that refuses a key may quote a few of its characters in the error the agent sees (OpenAI, DeepSeek).
 
-Prefer an API key with a spending limit, especially for data or code from others; isolate the network where you can,
+Prefer an API key with a spending limit, especially for data or code from others (see
+[Authentication](/guides/authentication/)); isolate the network where you can,
 which leaves only the agent's provider, the package sources you allow and your allowlist as places to send things.
 
 ## Who can control a sandbox

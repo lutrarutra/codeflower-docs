@@ -12,7 +12,7 @@ const rows: Row[] = [versions, ...(history as Row[]).filter((row) => row.app !==
   <thead>
     <tr>
       <th>App</th><th>Sandbox image</th><th>ui</th><th>storyteller</th><th>codeflower-audit</th><th>Extension</th><th>Tunnel protocol</th>
-      <th>Claude Code SDK</th><th>Codex</th><th>DeepSeek Harness</th><th>OpenCode</th>
+      <th>Claude Code SDK</th><th>Codex</th><th>DeepSeek Harness</th><th>OpenCode</th><th>Antigravity</th>
     </tr>
   </thead>
   <tbody>
@@ -30,6 +30,7 @@ const rows: Row[] = [versions, ...(history as Row[]).filter((row) => row.app !==
           <td>{row.agents.codex}</td>
           <td>{row.agents.dsh}</td>
           <td>{row.agents.opencode}</td>
+          <td>{(row.agents as { antigravity?: string }).antigravity ?? '–'}</td>
         </tr>
       ))
     }

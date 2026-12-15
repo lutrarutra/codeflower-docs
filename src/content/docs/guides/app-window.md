@@ -43,6 +43,26 @@ sandboxes, e.g. on a cluster's login node.
 - Opened [through the tunnel](/guides/remote-access/#several-computers) with several paired computers, the rail
   names each computer over its sandboxes, and the computers page has a switch on top for the computer it shows.
 
+## Search
+
+<kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac), or the magnifier in the rail, searches every
+sandbox at once. Empty, it lists your 10 latest chats. As you type it shows:
+
+| Section | Matches |
+| --- | --- |
+| **Chats** | chat titles |
+| **Files** | file names in the sandboxes' folders |
+| **In chats** | the text of chats, from 3 letters |
+| **In files** | the text of files, from 3 letters |
+
+Titles and names match loosely: the letters you type in order, so `pcab3` finds *PCA of batch 3*. Text matches
+exactly, ignoring case unless you type a capital. <kbd>↑</kbd> and <kbd>↓</kbd> move, <kbd>Enter</kbd> opens the
+chat or file in a tab.
+
+Chat titles come from every sandbox the app knows; files and text only from those it is connected to, which the
+bottom of the list says. Your data folders (`/data/input`) are searched by file name only, not their contents. It is in the
+app's window only, not in VS Code.
+
 ## Tray and notifications
 
 Where the desktop has a tray (Windows, the macOS menu bar, Linux desktops with StatusNotifierItem, e.g. KDE, or

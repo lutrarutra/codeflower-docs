@@ -3,6 +3,9 @@ title: Signing in agents
 description: Sign the agents in with your subscriptions or API keys; logins are kept per project.
 ---
 
+This page shows how to sign each agent in. Which credential to use, and how API keys stay outside the sandbox, is
+in [Authentication](/guides/authentication/).
+
 Each agent signs in to its own service, **inside the sandbox**, and the login is kept in the
 [project](/guides/projects-and-folders/). There is no separate login command. Every agent runs in a sandbox, and you
 sign in those you want to use: the sandbox's *Manage* page in the app lists them with their logos and whether each
@@ -15,10 +18,16 @@ for a new chat opens its sign-in instead.
 | Codex | ChatGPT (a device code: a link and a code to enter), or an OpenAI API key |
 | DeepSeek Harness | a DeepSeek API key, or any OpenAI-compatible endpoint with its key |
 | OpenCode | a terminal runs `opencode auth login`: a ChatGPT subscription, or a key for OpenAI, Anthropic, OpenRouter, OpenCode Zen and others |
+| Antigravity | a personal Google account (a terminal shows a link: sign in there, then paste the code it gives), or a Gemini API key in config.yaml or the project's settings |
 
 Terminal sign-ins run in a terminal in the dialog; links it prints become buttons, and codes it asks for get a
 field. The sandbox needs to reach the agent's service, which a
 [network-isolated](/guides/network-isolation/) sandbox always may.
+
+Antigravity's dialog offers only the Google sign-in: its key goes in config.yaml or the project's settings (see
+[API keys](#api-keys)), the only places it stays outside the sandbox.
+
+## Endpoints of your own
 
 For an OpenAI-compatible endpoint, give its base URL (`https://openrouter.ai/api/v1`, or a vLLM server's
 `http://node:8000/v1`) and key, then:
@@ -44,26 +53,7 @@ In VS Code, *Sign in…* on the worker asks step by step: the URL, the key, then
 the endpoint lists (or typed, separated by commas, when it lists none), and the effort values. Testing the
 connection, each model's settings and editing what is saved are on the app's page.
 
-## API keys in config.yaml
-
-Instead of signing in each project, give an agent an API key in [config.yaml](/reference/config/), from one of
-three places:
-
-```yaml
-agents:
-  claude:
-    api_key_env: ANTHROPIC_API_KEY        # an environment variable on this computer
-  codex:
-    api_key_file: ~/.secrets/openai-key   # a file on this computer
-  dsh:
-    api_key: sk-…                          # or the key itself
-  opencode:
-    provider: openrouter                   # which of OpenCode's providers the key is for
-    api_key_env: OPENROUTER_API_KEY
-```
-
-dsh and OpenCode can also use an OpenAI-compatible endpoint of your own, such as vLLM on your cluster, Open WebUI or
-LiteLLM:
+dsh and OpenCode can also take an endpoint from config.yaml, or from a project's settings, instead of the dialog:
 
 ```yaml
 agents:
@@ -75,38 +65,24 @@ agents:
 
 For dsh it takes the place of the endpoint saved in the Manage view while config.yaml names it, which stays as it
 is. For OpenCode, give `provider` too to name it (else it is `codeflower`), and choose the model as
-`codeflower/<model>`.
+`codeflower/<model>`. The app reaches the endpoint with the key, so with network isolation the sandbox does not need
+to reach it; without a key the sandbox reaches it itself, and isolation allows its host.
 
-- With `api_key` written in the file, config.yaml must not be readable by other users (`chmod 600`); code flower
-  refuses it otherwise.
-- The agents' keys stay **outside the sandbox**: the app adds the key to each of the agent's requests, and the
-  agent gets only a placeholder, which works for that sandbox while it runs. Set `key_proxy: false` for the agent to
-  put the key into the sandbox instead.
-- For OpenCode this holds for `openrouter`, `anthropic`, `openai`, `deepseek`, `opencode` (OpenCode Zen) and an
-  endpoint of your own. A key for another of OpenCode's providers goes into the agent's environment, where it can
-  read it. Without `provider` or `base_url`, OpenCode does not take the key, since a key alone does not say which
-  provider it is for.
-- A Claude subscription token from `claude setup-token` (it starts with `sk-ant-oat`) is written into Claude Code's
-  settings in the project. The app does not route requests with a subscription token: Anthropic does not allow
-  others to.
-- A subscription login already in the project is kept, and takes the place of the key: delete it (below) to use
-  the key.
-- An endpoint of your own is reached by the app, with the key, so with network isolation the sandbox does not need
-  to reach it; without a key the sandbox reaches it itself, and isolation allows its host.
+## API keys
 
-## Which to choose
+Instead of signing in, give an agent an API key in config.yaml, for every project, or in a project's settings
+(`NAME.sandbox.yaml`), for that one:
 
-An agent can read what is in its sandbox, and text it reads can try to take it over
-([prompt injection](/security/security-model/#prompt-injection-and-credentials)). So, safest first:
+```yaml
+agents:
+  claude:
+    api_key_env: ANTHROPIC_API_KEY        # an environment variable on this computer
+  antigravity:
+    api_key_file: ~/.secrets/gemini-key   # a file on this computer
+```
 
-1. **An API key in config.yaml**, with a spending limit at the provider, or a model on your own endpoint. It never
-   enters the sandbox.
-2. **For a Claude subscription, a token from `claude setup-token`** as Claude Code's key. The agent can read it, but
-   it is one long-lived token, without the refresh token a sign-in keeps.
-3. **A sign-in in the sandbox.** The agent can read it, refresh token included.
-
-For your own data on your own machine a sign-in is fine. For data, repositories or web pages others wrote, use the
-first.
+The key stays outside the sandbox, where the agent cannot read it. How, the exceptions, Claude's setup token and
+which credential to choose are in [Authentication](/guides/authentication/).
 
 ## Where logins are kept
 
@@ -115,4 +91,26 @@ project is enough for every later sandbox of that project, including [batch task
 The agents never get credentials as environment variables, but they can read the files of a sign-in.
 
 To sign a project out, delete that agent's folder in the project (e.g. `harness/claude`) while no sandbox of the
-project runs.
+project runs. Antigravity keeps its files in `home/.gemini` instead; delete
+`home/.gemini/antigravity-cli/antigravity-oauth-token` to sign it out.
+
+## Antigravity and Google's terms
+
+Google's terms for Antigravity allow using it through another interface, such as code flower's chats, and in
+headless runs. They forbid using its Google sign-in outside Antigravity itself, so code flower never routes it: the
+sign-in stays in the project, where the agent can read it, and only a Gemini API key from config.yaml or the project's
+settings stays outside.
+They also forbid sharing one person's sign-in between users: give each person's projects their own sign-in.
+
+With a personal Google account, Google uses your chats to improve its products unless *Enable Telemetry* is off in
+Antigravity's `/config` (a setting saved with your account; open it in [its terminal UI](/guides/terminal-ui/)).
+The first time its terminal UI starts, it asks about this on its *Terms of Service & Data Use* page, with the box
+that lets Google use your chats already ticked: untick it there if you do not want that.
+code flower also starts Antigravity with `--disable-telemetry`. Some of its models from other makers need
+telemetry: allow it with
+
+```yaml
+agents:
+  antigravity:
+    telemetry: true
+```

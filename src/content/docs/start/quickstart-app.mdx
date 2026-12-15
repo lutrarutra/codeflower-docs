@@ -1,13 +1,15 @@
 ---
 title: 'Quickstart: the app window'
-description: Start a sandbox and chat with its agents from the app's window, no terminal needed.
+description: Start sandboxes and chat with their agents from the app's window, and keep every sandbox in one place.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-The quickest way in: the app's window starts a sandbox with a few clicks and hosts the chat in your browser.
+[Your first sandbox](/start/quickstart/) ran from one command and served its own page. The app's window,
+`codeflower client`, does more: you start sandboxes from it with a form instead of flags, and it keeps every sandbox
+of this computer in one window, the ones you start in a terminal too, with notifications when a chat needs you.
 
 <Steps>
 1. **Open the window.** Start *code flower* from the applications or Start menu, or run:
@@ -15,28 +17,38 @@ The quickest way in: the app's window starts a sandbox with a few clicks and hos
    codeflower client
    ```
    It opens a page in your browser at `http://127.0.0.1:7720/`, served only to this computer. On Windows,
-   macOS and many Linux desktops it also adds an icon to the tray or menu bar.
+   macOS and many Linux desktops it also adds an icon to the tray or menu bar. Starting sandboxes from it needs
+   Docker, Podman or Apptainer on this computer; without one, the window says how to install it.
 
 2. **Start a sandbox.** Choose **+** in the rail on the left, then under *Start a new one*:
-   - **Input data** folders (read-only), **Output folders** (read-write), and optionally **Code** folders
-     (repositories the agent may change) and **Skills**, with *Add folder…*
+   - **Input data** folders (read-only, like `--input`), **Output folders** (read-write, like `--output`), and
+     optionally **Code** folders (repositories the agent may change) and **Skills**, with *Add folder…*
    - whether to **Isolate the network** (see [Network isolation](/guides/network-isolation/))
-   - under *Advanced*, the **Project name**: chats, logins and installed software are kept per project
+   - under *Advanced*, the **Project name**: chats, logins and installed software are kept per project, so
+     `my-first-project` picks up where the command left off
 
-   Then *Start sandbox*. The first start downloads the sandbox image, which takes a few minutes. Every agent runs
-   in it: Claude Code, Codex, DeepSeek Harness and OpenCode.
+   Then *Start sandbox*.
 
 3. **Sign in an agent.** The sandbox's card lists its agents; the first time in a project none is signed in.
    Choose *Sign in…* on the one you want and use your subscription or an API key. See
    [Signing in agents](/guides/sign-in/).
 
-4. **Chat.** Choose the agent with the logos above *New chat*, then *New chat*, and describe what you want, e.g. *"Explore the dataset in /data/input and
-   suggest an analysis plan."* Files the agent shows open in tabs beside the chat.
+4. **Chat.** Choose the agent with the logos above *New chat*, then *New chat*, and describe what you want. Files
+   the agent shows open in tabs beside the chat.
 </Steps>
+
+## Sandboxes from the terminal
+
+While the window runs, a sandbox you start with `codeflower sandbox` shows in it too, and prints a *This computer*
+link that opens it there, so it needs no `--server`.
+
+Leave `--connect-only` off here: with it (or `client.connect_only: true` in [config.yaml](/reference/config/)),
+the window never starts sandboxes, which is only for a computer that cannot run them, such as a cluster's login
+node.
 
 ## Next
 
-- [Chatting](/guides/chatting/): modes, the `!` shell, queueing messages, permissions.
-- [Files and previews](/guides/files-and-previews/): upload data, download results, comment on figures.
-- [Remote access](/guides/remote-access/): open the same page from your phone.
 - [The app window](/guides/app-window/): everything else the window does.
+- [Files and previews](/guides/files-and-previews/): upload data, download results, comment on figures.
+- [Remote access](/guides/remote-access/): open the same window from your phone.
+- [Terminal and VS Code](/start/quickstart-vscode/): chat in VS Code instead.

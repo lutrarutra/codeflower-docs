@@ -22,12 +22,12 @@ Use one project per study or dataset. Names may use letters, digits, `-`, `_` an
 | Given | Project folder |
 | --- | --- |
 | nothing | `~/codeflower/projects/default` |
-| `-p NAME` | `~/codeflower/projects/NAME` |
+| `--continue NAME` (with `--create` the first time), or `-p NAME` | `~/codeflower/projects/NAME` |
 | `--projects-dir DIR` (or `projects_dir:` in the [settings](/reference/config/)) | `DIR/NAME`, or `DIR/default` |
 | `--state DIR` | `DIR` itself, whatever `--project` says |
 
 `--projects-dir` beats `projects_dir:`. The app window reads `projects_dir:` when it starts, so restart it after a
-change. Every sandbox started without `-p` belongs to the project `default`, sharing its chats, environment and
+change. Every sandbox started without a project name (`--continue NAME` or `-p NAME`) belongs to the project `default`, sharing its chats, environment and
 workspace: give each study its own name so they do not mix.
 
 ### Sandboxes of a project share it
@@ -113,10 +113,13 @@ Each time `codeflower sandbox` starts a project, it saves how: the folders, engi
 project again the same way, name it:
 
 ```sh
-codeflower sandbox -p study42 -i ~/data/study42/raw -o ~/results/study42 --isolate-network
+codeflower sandbox --create --continue study42 -i ~/data/study42/raw -o ~/results/study42 --isolate-network
 # … Ctrl+C, and later:
 codeflower sandbox --continue study42
 ```
+
+With `--create`, `--continue` also starts a project that does not exist yet, from the flags given, so one command
+works the first time and every time after.
 
 `--continue` takes a project name, or the path of a project folder started with `--state`. The sandbox comes back
 on the same port, with the same key and certificate, so VS Code's saved connection and a saved page link
@@ -136,6 +139,9 @@ there.
   with its folders given again, as long as no `--port` or `--new-key` changes them.
 - **To change or remove a setting**, such as a folder you no longer need, edit the file while the sandbox is
   stopped. It is YAML, and a comment explains each setting.
+- **The project's own agents' settings**, such as an API key for this project only, go under `agents:` in the same
+  file, as in config.yaml; no flag sets them, and the file keeps them as you wrote them. See
+  [Authentication](/guides/authentication/#for-one-project-its-settings).
 - **`--new-key`** gives the project a new key and certificate, e.g. if a link leaked. Links saved before it stop
   working.
 - Skills folders from `config.yaml` are not saved; the sandbox reads them from the config each time.
@@ -198,7 +204,7 @@ The sandbox sees only the folders you give it. Each is mounted in a subfolder na
 Each flag can be given several times. When two folders have the same name, the second one gets `-2`, and so on.
 
 ```sh
-codeflower sandbox -p study42 \
+codeflower sandbox --create --continue study42 \
   -i ~/data/study42/raw -i /shared/reference/genomes \
   -o ~/results/study42 \
   -c ~/src/study42-pipeline

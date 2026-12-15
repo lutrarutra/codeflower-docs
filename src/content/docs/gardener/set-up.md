@@ -72,11 +72,15 @@ key to its requests. Give the key a spending limit at the provider.
 | DeepSeek Harness | `DEEPSEEK_API_KEY` | [platform.deepseek.com](https://platform.deepseek.com) |
 | DeepSeek Harness on an endpoint of your own | `DSH_ENDPOINT_API_KEY` | the endpoint (it may take none) |
 | OpenCode | `OPENCODE_PROVIDER_API_KEY` | the provider you choose |
+| Antigravity | `GEMINI_API_KEY` | [aistudio.google.com](https://aistudio.google.com/apikey) |
 
 For DeepSeek Harness, `init` first asks whether the key is DeepSeek's or for an OpenAI-compatible endpoint of your
 own (vLLM, Open WebUI, LiteLLM), with its URL and, optionally, its models. For OpenCode it asks for the provider:
 OpenRouter, Anthropic, OpenAI, DeepSeek, OpenCode Zen, or an endpoint of your own. Both go into `serve.yml`'s
 `agents:` (see [serve.yml](#serveyml)).
+
+For Antigravity, use this key. Its Google sign-in also works (see [below](#a-sign-in-in-the-project)), but is likely
+against Google's terms here.
 
 ### A Claude subscription token
 
@@ -94,6 +98,14 @@ agent's own terminal UI opens in a sandbox on the project, you sign in there (`/
 :::caution
 The agent can read a sign-in, refresh token included. Avoid it on public repositories. A sign-in in the project
 also takes the place of an API key you set later; `doctor` says so.
+:::
+
+:::danger[Antigravity's sign-in is likely against Google's terms]
+`init` and `login` offer it, but [Google's terms](https://antigravity.google/terms) for Antigravity forbid sharing one
+person's entitlements with others, and a gardener answers issues and mentions from other people. Using your
+personal Google sign-in in one is therefore likely a breach of those terms, which can cost you the account; it is your
+call. A Gemini API key is not affected. `init`, `login` and `doctor` all say so. Its terminal UI starts with a terms
+page whose box letting Google use your data is ticked; untick it if you do not want that.
 :::
 
 ## Making it reachable

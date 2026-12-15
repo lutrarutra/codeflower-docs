@@ -7,6 +7,15 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.50.0
+
+*2026-12-15*
+
+- Antigravity is a fifth agent: Google's Gemini models, signed in with a personal Google account in the sandbox or with a Gemini API key that the app keeps outside it. Its CLI is not in the image (Google's terms do not allow passing it on): the app downloads release 1.5.30 for your machine, checks it and mounts it in, as it does for Claude Code. Its telemetry is off unless the config allows it.
+- The sign-in dialog offers only the Antigravity sign-in that works in the sandbox.
+- Roots, `codeflower-show`, `codeflower-chat`, jobs, watches and uploads know which Antigravity chat runs them.
+- Reports and audits come with storyteller 0.9.0 and codeflower-audit 0.5.0.
+
 ## v0.49.0
 
 *2026-12-14*

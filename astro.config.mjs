@@ -20,6 +20,7 @@ export default defineConfig({
       customCss: ['./src/styles/global.css', './src/styles/brand.css'],
       components: {
         SiteTitle: './src/components/overrides/SiteTitle.astro',
+        Hero: './src/components/overrides/Hero.astro',
       },
       expressiveCode: {
         themes: ['github-dark-default', 'github-light'],
@@ -42,6 +43,7 @@ export default defineConfig({
           items: [
             'start/introduction',
             'start/install',
+            'start/quickstart',
             'start/quickstart-app',
             'start/quickstart-vscode',
           ],
@@ -68,6 +70,8 @@ export default defineConfig({
             'guides/terminal-ui',
             'guides/files-and-previews',
             'guides/reports',
+            'guides/roots',
+            'guides/authentication',
             'guides/sign-in',
             'guides/mcp',
             'guides/skills-and-icons',
@@ -86,6 +90,7 @@ export default defineConfig({
           items: ['gardener/overview', 'gardener/set-up', 'gardener/configure', 'gardener/security'],
         },
         { label: 'Security', items: ['security/security-model'] },
+        'troubleshooting',
         {
           label: 'Reference',
           items: [

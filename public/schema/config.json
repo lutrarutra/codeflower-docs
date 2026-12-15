@@ -54,6 +54,10 @@
           "provider": {
             "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url.",
             "type": "string"
+          },
+          "telemetry": {
+            "description": "True lets an agent that sends its maker telemetry (Antigravity) do so; code flower turns it off otherwise. Some of Antigravity's models from other makers need it on.",
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -64,7 +68,8 @@
           "claude",
           "codex",
           "dsh",
-          "opencode"
+          "opencode",
+          "antigravity"
         ]
       },
       "type": "object"

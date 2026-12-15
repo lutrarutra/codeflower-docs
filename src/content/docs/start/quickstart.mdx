@@ -1,0 +1,76 @@
+---
+title: 'Quickstart: your first sandbox'
+description: Start a sandbox on your data with one command, and chat with its agents in the browser.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+One command starts a sandbox: a container that sees only the folders you give it, with every agent in it (Claude
+Code, Codex, DeepSeek Harness, OpenCode and Antigravity).
+
+<Steps>
+1. **Check the machine** can run sandboxes:
+   ```sh
+   codeflower check
+   ```
+
+2. **Start a sandbox** for a project, with two folders of data and a folder for results:
+   ```sh
+   codeflower sandbox --engine podman \
+     --input ~/data/first-input --input ~/data/second-input \
+     --output ~/results/my-first-project \
+     --server \
+     --create --continue my-first-project
+   ```
+   The first start downloads the sandbox image, which takes a few minutes.
+
+3. **Open the chat page.** When the sandbox is ready, it prints its links:
+   ```
+   Open the sandbox:
+
+   Browser          http://127.0.0.1:41234/?key=…
+   VS Code here     vscode://…
+   VS Code (paste)  codeflower://127.0.0.1:41234?token=…
+   ```
+   Open the *Browser* link. Anyone with these links can control the agent, so treat them like a password.
+
+4. **Sign in an agent.** The first time in a project, no agent is signed in. Choose the one you want and sign in
+   with your subscription or an API key. See [Signing in agents](/guides/sign-in/).
+
+5. **Chat.** Start a new chat with that agent and describe what you want, e.g. *"Explore the data in
+   /data/input and suggest an analysis plan."*
+</Steps>
+
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the sandbox. A chat whose agent is still working is asked
+to save its work and wrap up first; press it twice to stop at once.
+
+## The parameters
+
+| Parameter | What it does |
+| --- | --- |
+| `--engine podman` | The container engine that runs the sandbox: `docker`, `podman` or `apptainer`. Leave it out and code flower uses the one it finds. See [Container engines](/guides/engines/). |
+| `--input DIR` | A folder with your data, mounted **read-only** at `/data/input/NAME`: the agent reads it but can never change it. Repeat it for more folders. |
+| `--output DIR` | A folder for results, created if needed and mounted **read-write** at `/data/output/NAME`. Repeat it for more folders. |
+| `--server` | The sandbox serves its chat page itself and prints the *Browser* link to it. Without it, you chat in the [app window](/start/quickstart-app/) or [VS Code](/start/quickstart-vscode/). |
+| `--continue my-first-project` | The project: its chats, sign-ins, installed software and the agent's workspace are kept in `~/codeflower/projects/my-first-project`. `--continue` starts it again with the settings it was saved with. |
+| `--create` | With `--continue`: the first time, when the project does not exist yet, creates it from the flags given. So the same command works the first time and every time after. |
+
+The settings are saved next to the project, in `~/codeflower/projects/my-first-project.sandbox.yaml`. Next time,
+this is enough to start it again with the same folders, engine and page, on the same port and with the same link:
+
+```sh
+codeflower sandbox --continue my-first-project
+```
+
+Flags given with `--continue` replace a saved setting, or add a folder to the saved ones, and are saved for next
+time. See [Projects and folders](/guides/projects-and-folders/).
+
+## Next
+
+- [The app window](/start/quickstart-app/): start sandboxes and keep all of them in one window, without the
+  terminal.
+- [Terminal and VS Code](/start/quickstart-vscode/): chat in VS Code instead of the browser.
+- [Sandbox, run and task](/guides/sandbox-run-task/): start with a first prompt, or let the agent work alone.
+- [Chatting](/guides/chatting/): modes, the `!` shell, queueing messages, permissions.

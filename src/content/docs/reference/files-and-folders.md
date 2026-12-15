@@ -8,11 +8,11 @@ description: Where code flower keeps projects, images, settings and state on you
 | Path | What |
 | --- | --- |
 | `~/codeflower/projects/NAME/` | a [project](/guides/projects-and-folders/): chats, sign-ins, environment, workspace (private to you); `--projects-dir` or `projects_dir:` moves it |
-| `~/codeflower/projects/NAME.sandbox.yaml` | the project's [saved settings](/guides/projects-and-folders/#starting-a-project-again), for `codeflower sandbox --continue` (private to you: it holds the sandbox's key) |
+| `~/codeflower/projects/NAME.sandbox.yaml` | the project's [saved settings](/guides/projects-and-folders/#starting-a-project-again), for `codeflower sandbox --continue`, and the project's own [agents' settings](/guides/authentication/#for-one-project-its-settings) (private to you: it holds the sandbox's key) |
 | `~/codeflower/projects/NAME.allowed-hosts.txt` | the project's [network allowlist](/guides/network-isolation/#the-allowlist-file) |
 | `~/codeflower/projects/NAME/tasks/ID/` | a [task](/guides/sandbox-run-task/#task)'s runs, for `--continue` |
 | `~/codeflower/images/` | Apptainer images, and Podman's saved copies when you choose the folder (`image_dir`, `CODEFLOWER_IMAGE_DIR`) |
-| `~/codeflower/agents/` | Claude Code, downloaded for the sandbox; next to the image folder (`CODEFLOWER_AGENTS_DIR`) |
+| `~/codeflower/agents/` | Claude Code and Antigravity, downloaded for the sandbox; next to the image folder (`CODEFLOWER_AGENTS_DIR`) |
 | `~/.codeflower/` | the config directory: [config.yaml](/reference/config/), `skills/`, `icons/`, `tunnel/` |
 
 ## In the system's settings folder
@@ -33,10 +33,10 @@ Windows:
 | `workspace/` | `/codeflower-state/workspace` | the agent's scripts, figures, results, draft reports |
 | `env/` | `/codeflower-state/env` | the software environment: venv, conda environments, R and npm packages |
 | `cache/` | `/codeflower-state/cache` | package download caches |
+| `sessions/` | | the chats |
+| `harness/<agent>/`, `dsh-home/`, `home/.gemini/` | | the agents' sign-ins and settings (`home/.gemini/` is Antigravity's) |
+| `instances/` | | the address of each running sandbox, in a private file, for scripts |
+| `tasks/`, `runs/` | | `codeflower task` and `codeflower run` records |
 
 With `--env-dir DIR` (or `env_dir:`), `env/` and `cache/` are in `DIR/NAME/` instead, except `env/exports`, the
 environment's recipe, which stays in the project ([Environments on scratch](/guides/projects-and-folders/#environments-on-scratch)).
-| `sessions/` | | the chats |
-| `harness/<agent>/`, `dsh-home/` | | the agents' sign-ins and settings |
-| `instances/` | | the address of each running sandbox, in a private file, for scripts |
-| `tasks/`, `runs/` | | `codeflower task` and `codeflower run` records |

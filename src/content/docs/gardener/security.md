@@ -34,7 +34,8 @@ These are in the sandbox, where the agent can read them:
 | A sign-in in the project (`codeflower-gardener login`) | it is the agent's own login, refresh token included |
 | An OpenCode key for a provider other than those `init` offers | code flower keeps keys outside only for the providers it knows the address of |
 
-`doctor` warns about each of them, and about a sign-in in the project that takes the place of an API key.
+`doctor` warns about each of them, about a sign-in in the project that takes the place of an API key, and about
+Antigravity's sign-in, which is likely against Google's terms here (see [set-up](/gardener/set-up/#a-sign-in-in-the-project)).
 
 ## Prompt injection
 

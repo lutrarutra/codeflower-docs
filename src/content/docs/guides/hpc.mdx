@@ -4,9 +4,12 @@ description: Run sandboxes as batch jobs with Apptainer, and reach them from VS 
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Diagram from '../../../components/Diagram.astro';
 
 On a cluster, a sandbox is a batch job: Apptainer runs it on a compute node, and you chat with it from VS Code
 (over Remote-SSH to the login node), from the app on your computer, or from a browser.
+
+<Diagram name="cluster" caption="You work from the login node, or from your phone through <a href='/guides/remote-access/'>remote access</a>; the sandbox runs as a Slurm job on a compute node, and can ask for <a href='/guides/batch-jobs/'>batch jobs</a> of its own." />
 
 ## Set up once
 
@@ -18,7 +21,7 @@ On a cluster, a sandbox is a batch job: Apptainer runs it on a compute node, and
 
    | What | Size | Setting | Default |
    | --- | --- | --- | --- |
-   | Sandbox images, and Claude Code next to them (`../agents`) | a few GB per release | `image_dir` | `~/codeflower/images` |
+   | Sandbox images, and Claude Code and Antigravity next to them (`../agents`) | a few GB per release | `image_dir` | `~/codeflower/images` |
    | Each project's conda/R/Python environments and caches | GBs and many files per project | `env_dir` | in the project |
    | Each project's workspace: the agent's scripts, downloads, intermediate results and processed data | grows with the analysis | `workspace_dir` | in the project |
    | Projects: chats, sign-ins, settings | small | `projects_dir` (optional) | `~/codeflower/projects` |
@@ -65,7 +68,7 @@ On a cluster, a sandbox is a batch job: Apptainer runs it on a compute node, and
    ```sh
    codeflower pull --engine apptainer
    ```
-   This also downloads Claude Code.
+   This also downloads Claude Code and Antigravity.
 
 5. Sign the agent in once, from an interactive session (see below), so batch jobs start signed in.
 </Steps>
@@ -122,7 +125,7 @@ Write a batch script once per project:
 #SBATCH --time=8:00:00
 #SBATCH --signal=B:TERM@120
 module load apptainer
-exec codeflower sandbox -p study42 \
+exec codeflower sandbox --create --continue study42 \
   --input /data/study42 \
   --output ~/results/study42
 ```
@@ -149,20 +152,22 @@ is also written to a private file in the project's `instances/` folder, for scri
 
 ### Variations
 
-Change the last line of the script:
+The script above starts `study42` new the first time and as it was saved every time after, so it can be
+submitted again as it is. Change its last line for these; a flag given with `--continue` is saved too, so the next
+start keeps it (edit `~/codeflower/projects/study42.sandbox.yaml` to drop one):
 
 ```sh
 # Start the project again as it last started (same folders and settings)
 exec codeflower sandbox --continue study42
 
 # With a GPU: also add  #SBATCH --gpus=1
-exec codeflower sandbox -p study42 --input /data/study42 --engine-args '--gpus all'
+exec codeflower sandbox --continue study42 --engine-args '--gpus all'
 
 # Cut off from the network, except for the agent's services and an allowlist
-exec codeflower sandbox -p study42 --input /data/study42 --isolate-network
+exec codeflower sandbox --continue study42 --isolate-network
 
 # Without batch jobs for this project, even if the config turns them on
-exec codeflower sandbox -p study42 --input /data/study42 --jobs off
+exec codeflower sandbox --continue study42 --jobs off
 
 # Unattended: work on a task, write a report, stop
 exec codeflower task -p study42 -i /data/study42 -o ~/results/study42 --timeout 7h \
@@ -181,7 +186,7 @@ If the login node cannot reach the sandbox's port (with Podman or Docker the san
 `127.0.0.1` only, and some clusters block ports between nodes), forward it back to the node you submitted from:
 
 ```sh
-exec codeflower sandbox -p study42 --input /data/study42 --forward-to $SLURM_SUBMIT_HOST
+exec codeflower sandbox --continue study42 --forward-to $SLURM_SUBMIT_HOST
 ```
 
 The sandbox then opens `ssh -R` to that node, so the `codeflower://127.0.0.1:…` address in the log works there. The
