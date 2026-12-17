@@ -22,6 +22,7 @@ where the agent can read them (see [below](#prompt-injection-and-credentials)).
 
 What remains possible: anything with the mounted data and the network it has. Mount only what the task needs, mount
 data read-only, and isolate the network for sensitive data. Every allowed host is a place data could be sent to.
+Permission prompts are no boundary either: Pi, for one, runs every tool without asking.
 
 An [orchestrator](/guides/orchestrator/) lets a hosted model direct a model on your cluster without being given the
 data, but only as long as both follow their instructions: it is no boundary against a determined agent.

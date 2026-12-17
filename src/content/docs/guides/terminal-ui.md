@@ -1,18 +1,19 @@
 ---
 title: The agent's terminal UI
-description: Work with Claude Code, Codex, OpenCode, Antigravity or Copilot in their own terminal UI, on a chat the page and VS Code follow, or in a sandbox of its own.
+description: Work with Claude Code, Codex, OpenCode, Antigravity, Copilot or Pi in their own terminal UI, on a chat the page and VS Code follow, or in a sandbox of its own.
 ---
 
-Claude Code, Codex, OpenCode, Antigravity and Copilot have terminal UIs of their own. code flower can run them in a sandbox,
-in your terminal, in two ways:
+Claude Code, Codex, OpenCode, Antigravity, Copilot and Pi have terminal UIs of their own. code flower can run them in a
+sandbox, in your terminal, in two ways:
 
 | Command | What it does |
 | --- | --- |
 | [`codeflower attach`](/reference/cli/codeflower-attach/) | opens a chat of a running sandbox in the agent's terminal UI; the [app's window](/guides/app-window/) and [VS Code](/guides/vscode/) follow the chat as it goes |
 | [`codeflower tui`](/reference/cli/codeflower-tui/) | starts a sandbox that only runs the agent's terminal UI, in this terminal, and ends with it |
 
-DeepSeek Harness has no terminal UI. Antigravity's and Copilot's work only with `codeflower tui`: they cannot share a
-chat with the page and VS Code, so `codeflower attach` does not offer them.
+DeepSeek Harness has no terminal UI. Antigravity's, Copilot's and Pi's work only with `codeflower tui`: they cannot
+share a chat with the page and VS Code, so `codeflower attach` does not offer them. `pi` typed in the sandbox's shell
+terminal runs the same Pi as its chats, with the same keys and packages.
 
 ## Open a chat in the terminal
 
@@ -97,6 +98,7 @@ codeflower tui --agent opencode --project study42 --resume    # choose a chat
 codeflower tui --agent claude --project study42 --resume=3f2a…
 codeflower tui --agent antigravity --project study42
 codeflower tui --agent copilot --project study42 --continue
+codeflower tui --agent pi --project study42 --resume
 ```
 
 `codeflower tui` is for quick work in the terminal: a sandbox with the agent's terminal UI and nothing else. There
@@ -112,7 +114,7 @@ the terminal UI (`/exit`, or <kbd>Ctrl</kbd>+<kbd>C</kbd> the way the agent take
   and `agy conversations list` in the sandbox's shell lists the ids, including those of the page's chats. When the terminal UI ends, code flower prints the command that opens the chat
   again, with your folders and its id. They are not in the chat list of the page or VS Code.
 - **From your config.** Claude Code gets the [MCP servers](/guides/mcp/) from your config; Codex, OpenCode,
-  Antigravity and Copilot do not yet. Plugins and an API key from your config work for all of them.
+  Antigravity, Copilot and Pi do not yet. Plugins and an API key from your config work for all of them.
 - **Antigravity's telemetry.** The page's chats start it with `--disable-telemetry`; its terminal UI follows the
   setting in its `/config`. Its first start asks first, with the box that lets Google use your chats already
   ticked (see [sign-in](/guides/sign-in/#antigravity-and-googles-terms)).

@@ -13,9 +13,9 @@ The sandbox image is Debian with:
 - command-line tools: jq, less, file, xxd, wget, rsync, tree, ncdu, sqlite3, bc, time, pigz, GNU parallel, tmux,
   htop, lsof, strace, ping, dig, nc, and the editors nano and vim-tiny (`vi`, `vim`)
 - the system libraries common R packages need: HDF5, GLPK, GSL, cairo, udunits, SQLite and PostgreSQL
-- the agents you installed: DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot and Antigravity
+- the agents you installed: DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot, Antigravity and Pi
   (see [Installing agents](/guides/installing-agents/)), mounted read-only; `agy` starts Antigravity in a terminal,
-  `copilot` Copilot
+  `copilot` Copilot, `pi` Pi (with the same keys and packages as its chats)
 - [storyteller](/guides/reports/), for reports
 
 GPU tooling and other native libraries are not in the image: the agent installs what an analysis needs.

@@ -7,6 +7,19 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.0
+
+*2026-12-17*
+
+- New agent: Pi 1.10.0 (pi.dev), through its community ACP adapter pi-acp 0.0.36. Give it an API key for a provider it knows, which the app keeps outside the sandbox, or an endpoint of your own; pi's own sign-ins work in its terminal. `codeflower tui` opens pi's terminal UI.
+- Pi packages are Pi's plugins: add a pinned npm, GitHub, git or local package in Plugins…, and the sandbox fetches it with pi's installer, install scripts off. Packages you or the agent install with `pi install` stay and show in Plugins… read-only. A repository's own pi settings and extensions load only after you trust the workspace once, when a chat asks.
+- `codeflower task` checks the work each time the agent stops: a fresh session of the same agent looks at the results against the task and sends the agent back with what is missing, until it finds the task done or the rounds run out. A task ends as impossible only when the agent says so and the check agrees.
+- The agent can answer questions about code flower itself: the image holds these docs, and the codeflower-help skill has the agent answer from them, with links to the pages.
+- Stop ends a turn even when the agent does not: 15 seconds after a Stop it has not followed, the chat takes messages again.
+- The Export check is quick on large or older workspaces, says when the code part is too big and why, and flags `data/` or `results/` folders below the top.
+- Antigravity 1.5.31's Google sign-in is found again; 0.52.0 took a signed-in project for signed out.
+- ui 0.55.0.
+
 ## v0.52.0
 
 *2026-12-17*

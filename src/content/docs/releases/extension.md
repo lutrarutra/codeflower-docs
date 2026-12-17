@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.43.1
+
+*2026-12-17*
+
+- Pi is among the agents, and the chat views are ui 0.55.0's.
+
 ## v0.43.0
 
 *2026-12-17*

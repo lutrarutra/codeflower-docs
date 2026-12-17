@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.0
+
+*2026-12-17*
+
+- The Focus view has a board: every chat as a card, in columns by status or by sandbox, showing what the agent does now and its latest message. Answer permissions and questions on the card, open a chat in a drawer without leaving the board, or mark a finished one seen. The sidebar can leave a sandbox's chats off the board.
+- The rail shows in every view, with buttons for Focus and the editor, and folds the sidebar.
+
 ## v0.54.0
 
 *2026-12-17*

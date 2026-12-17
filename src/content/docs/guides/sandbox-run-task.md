@@ -81,9 +81,27 @@ codeflower task -p study42 -i ~/data/study42 -o ~/results/study42 --timeout 8h \
   --prompt analysis-plan.md
 ```
 
-The agent gets the task as its goal and is told that nobody is there to answer questions. It works until it
-judges the task done, or for at most `--max-rounds` rounds (default 3). Its results go to the first `--output`
-folder, with a report, `report.html`, that it builds as it goes (`--skip-report` leaves it out).
+The agent gets the task and is told that nobody is there to answer questions. Its results go to the first
+`--output` folder, with a report, `report.html`, that it builds as it goes (`--skip-report` leaves it out).
+
+**How "done" is decided.** Each time the agent stops, its work is checked by a second, fresh chat with the same
+agent, which did not do the work. The check gets the task, the agent's last message, its `PROGRESS.md` and the list
+of files in the output folder. It looks at the results, and may run the scripts or tests, but must not change the
+output or code folders: a check that does is done again, and does not count if it changes files twice. When
+something is missing, the agent goes back to work with what the check found, for at most `--max-rounds` rounds
+(default 3). The task ends:
+
+- **done**, when the check finds it done (and the report passes `storyteller check`);
+- **impossible**, when the agent says it cannot be done (for example, the data it needs is not there) and the check
+  agrees;
+- **not done**, when the rounds or the time run out first: the agent writes up what it has.
+
+This works the same for every agent. The checks are chats of their own, listed under the task's chat like a
+subagent's, so you can read what each found. A round costs about twice what the work alone would:
+
+- `--verify self` asks the agent that did the work instead, which is cheaper but lets it grade itself.
+- `--native-goal` also gives the task to the agent as its own `/goal` (Claude Code, Codex, Copilot, OpenCode,
+  Antigravity), which keeps it working longer before it stops. The check still decides.
 
 **Stopping cleanly.** Before `--timeout` runs out (a tenth of it, between 2 and 15 minutes), or when the rounds
 run out, the agent is told to stop starting new work and write up what it did, found and left open. Press
@@ -95,7 +113,8 @@ run out, the agent is told to stop starting new work and write up what it did, f
 
 **Continuing.** The task's folder (`PROJECT/tasks/ID`) is printed when it starts.
 `codeflower task --continue TASK_DIR` runs it again in the same chat: after an interruption or a failure the
-agent picks up where it stopped. Add a follow-up to ask for more:
+agent picks up where it stopped, and after it ran out of rounds or time it is told what the last check found.
+Add a follow-up to ask for more:
 
 ```sh
 codeflower task --continue ~/codeflower/projects/study42/tasks/ab12cd "Also compare donors 3 and 4."
@@ -108,7 +127,7 @@ A continued task keeps its project, agent, folders, network and report settings.
 | Code | Meaning |
 | --- | --- |
 | 0 | done |
-| 2 | not done: the agent judged it impossible, it ran out of rounds or time, or the report failed its check |
+| 2 | not done: it cannot be done, it ran out of rounds or time, or the report failed its check |
 | 3 | the agent is not signed in |
 | 130 | interrupted or timed out |
 | 1 | any other error |

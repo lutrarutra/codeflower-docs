@@ -10,11 +10,13 @@ sidebar:
 
 Start a sandbox for a project and let its agent work on TASK by itself, without VS Code, until it is done: for example as a batch job. TASK is the request in plain words, or - to read it from standard input; --prompt FILE reads it from a Markdown file instead.
 
-The agent gets the task as its goal (Claude Code's and Codex's /goal) and instructions that nobody is there to answer questions. It works until it judges the task done, or for at most --max-rounds rounds. Its results go to the first --output folder, with a storyteller report, report.html, that it builds as it goes (leave it out with --skip-report). Progress is printed as the agent works.
+The agent gets the task and instructions that nobody is there to answer questions. Each time it stops, a fresh session of the same agent checks the work: it gets the task, the agent's last message and the output folder, looks at the results and may run commands, but must not change the output or code folders (a check that does is done again, and does not count twice). When something is missing, the agent is sent back to work with what the check found, for at most --max-rounds rounds. The task ends as done only when the check finds it so, and as impossible only when the agent says so and the check agrees. Each round thus costs about two sessions of the agent; --verify self asks the agent that did the work instead. --native-goal also gives the task to the agent as its own /goal (Claude Code, Codex, Copilot, OpenCode, Antigravity), which keeps it working longer within a round; the check still decides.
+
+The results go to the first --output folder, with a storyteller report, report.html, that the agent builds as it goes (leave it out with --skip-report). Progress is printed as the agent works.
 
 When the rounds run out, or shortly before --timeout (a tenth of it, between 2 and 15 minutes), the agent is told to stop starting new work and to write up what it did, what it found and what is left, so a stopped task still leaves a report.
 
-The task's folder, PROJECT/tasks/ID, is printed when the task starts. --continue TASK_DIR runs the task again in the same session: after it was interrupted, failed (e.g. on a usage limit), or ran out of rounds or time, the agent is told so and picks up where it stopped; after it was done, it checks its work again. FOLLOW_UP (or - to read it from standard input) asks for more work in the same task; --prompt FILE reads it from a Markdown file. A continued task keeps its project, agent, folders, network and report; each run gets its own --max-rounds and --timeout, and may choose another --model, --effort, --option, --engine or --image.
+The task's folder, PROJECT/tasks/ID, is printed when the task starts. --continue TASK_DIR runs the task again in the same session: after it was interrupted, failed (e.g. on a usage limit), or ran out of rounds or time, the agent is told so and picks up where it stopped; after it was done, it checks its work again. FOLLOW_UP (or - to read it from standard input) asks for more work in the same task; --prompt FILE reads it from a Markdown file. A continued task keeps its project, agent, folders, network and report; each run gets its own --max-rounds and --timeout, and may choose another --model, --effort, --option, --verify, --native-goal, --engine or --image. A continued task that was not done is told what the last check found.
 
 --model and --effort choose among what the agent offers, e.g. opus or claude-opus-5 and high for Claude Code, gpt-6.1-sol and xhigh for Codex; the task stops with the agent's choices when it has no such value. Other settings of the agent go by their id: --option fast=on.
 
@@ -22,7 +24,7 @@ The task's folder, PROJECT/tasks/ID, is printed when the task starts. --continue
 
 If the agent offers terminal sign-in and the task does not read standard input, "codeflower task" signs in when needed in an interactive terminal, then continues the task. Batch runs and tasks read from standard input still need sign-in beforehand; use "codeflower sandbox" once and sign in there. The run is a session of the project, so VS Code lists it afterwards and can continue it.
 
-Exit status: 0 done, 2 not done (the agent judged it impossible, it ran out of rounds or time, or the report failed its check), 3 not signed in, 130 interrupted or timed out, 1 other errors.
+Exit status: 0 done, 2 not done (impossible, out of rounds or time, or the report failed its check), 3 not signed in, 130 interrupted or timed out, 1 other errors.
 
 
 ## Usage
@@ -50,7 +52,7 @@ codeflower task (TASK | --prompt FILE) | task --continue TASK_DIR [FOLLOW_UP | -
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--agent string` |  | agent that works on the task: claude, codex, dsh, opencode, antigravity, copilot (or set $CODEFLOWER_AGENT; asked if left out) |
+| `--agent string` |  | agent that works on the task: claude, codex, dsh, opencode, antigravity, copilot, pi (or set $CODEFLOWER_AGENT; asked if left out) |
 | `--allowlist string` |  | file of hosts an isolated sandbox may reach, one per line (default: PROJECT.allowed-hosts.txt next to the project) |
 | `--bind stringArray` |  | more mounts: SOURCE[:TARGET[:ro\|rw]] (repeatable; default target /data/input/NAME, read-only) |
 | `-c, --code stringArray` |  | repository or package the agent develops, mounted read-write at /data/code/NAME (repeatable) |
@@ -62,14 +64,15 @@ codeflower task (TASK | --prompt FILE) | task --continue TASK_DIR [FOLLOW_UP | -
 | `--engine-args stringArray` |  | container engine flags, quoted as one value, e.g. '--gpus all --shm-size 8g': --gpus, --device, --shm-size, --ulimit, --cap-add, --cap-drop, --add-host, --dns (repeatable) |
 | `--env stringArray` |  | environment variable for the sandbox: NAME=VALUE, or NAME to take its value from here when the sandbox starts (repeatable) |
 | `--env-dir string` |  | folder for what the projects can download or rebuild (software environments, caches, the chats' browsers), e.g. on scratch, in a subfolder per project (or env_dir in the config; default: in the project) |
-| `--image string` |  | sandbox image: a Docker/Podman image name, or an Apptainer .sif file (or set $CODEFLOWER_IMAGE; default ghcr.io/lutrarutra/codeflower-sandbox:0.52.0, downloaded on first use) |
-| `--image-tag string` |  | build of the published image to use instead of 0.52.0, the release this app is made for: latest, another release (0.2.1, or 0.2 for its newest patch) or a commit (sha-abc1234) (or set $CODEFLOWER_IMAGE_TAG) |
+| `--image string` |  | sandbox image: a Docker/Podman image name, or an Apptainer .sif file (or set $CODEFLOWER_IMAGE; default ghcr.io/lutrarutra/codeflower-sandbox:0.53.0, downloaded on first use) |
+| `--image-tag string` |  | build of the published image to use instead of 0.53.0, the release this app is made for: latest, another release (0.2.1, or 0.2 for its newest patch) or a commit (sha-abc1234) (or set $CODEFLOWER_IMAGE_TAG) |
 | `-i, --input stringArray` |  | folder with your data, mounted read-only at /data/input/NAME (repeatable) |
 | `--isolate-network` |  | cut the sandbox off the network except for its agents' services and the hosts in the allowlist (Linux) |
 | `--jobs string` |  | let the agent ask for batch jobs, each run in a sandbox like this one: slurm, local, auto, a scheduler profile of the config, or off (default: the config's jobs.scheduler) |
 | `--max-rounds int` | `3` | how often the agent is sent back to work when it has not finished (a continued task: the same as before) |
 | `--memory string` |  | memory the agent may use, e.g. 32G (default: the batch job's allocation; Docker and Podman also enforce it) |
 | `--model string` |  | the agent's model, e.g. opus, sonnet or claude-opus-5 (default: the agent's) |
+| `--native-goal` |  | also give the task to the agent as its own /goal, where it has one |
 | `--option stringArray` |  | another setting of the agent, ID=VALUE, e.g. fast=on (repeatable) |
 | `-o, --output stringArray` |  | folder for results, created if needed and mounted read-write at /data/output/NAME (repeatable) |
 | `--output-mode string` | `auto` | task output: auto (attached in a terminal, raw when redirected), raw, or attached |
@@ -81,4 +84,5 @@ codeflower task (TASK | --prompt FILE) | task --continue TASK_DIR [FOLLOW_UP | -
 | `--state string` |  | project directory, instead of --project (created with owner-only permissions) |
 | `--time-limit string` |  | time the agent has, e.g. 8h or 1-12:00:00 (default: the batch job's time limit); reported, not enforced |
 | `--timeout duration` |  | stop the task after this long, e.g. 90m or 7h30m (default: no limit) |
+| `--verify string` | `agent` | who decides whether the task is done: agent (a fresh session of the agent checks the work) or self (the agent that did it) |
 | `--workspace-dir string` |  | folder for a new project's workspace (the agent's scripts, downloads and results), e.g. on group storage, in a subfolder per project; a project keeps where its workspace is, and codeflower projects move-workspace moves it (or workspace_dir in the config; default: in the project) |

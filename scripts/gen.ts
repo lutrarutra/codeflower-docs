@@ -138,6 +138,9 @@ write('versions.json', {
     copilot: runtimes['@github/copilot-linux-x64'],
     // Downloaded by codeflower-agents at the release the image names, never in the image.
     antigravity: /ARG ANTIGRAVITY_VERSION=([\w.-]+)/.exec(dockerfile)?.[1],
+    // Pi has its own package.json in the sandbox, like dsh; its ACP adapter is in the image.
+    pi: readJSON(join(path('sandbox'), 'agents/pi/package.json')).dependencies['@earendil-works/pi-coding-agent'],
+    piAcp: runtimes['pi-acp'],
   },
 });
 console.log(`site-gen: wrote agents, actions, extension and versions to ${out}`);

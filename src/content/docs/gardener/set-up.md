@@ -74,11 +74,13 @@ key to its requests. Give the key a spending limit at the provider.
 | OpenCode | `OPENCODE_PROVIDER_API_KEY` | the provider you choose |
 | Antigravity | `GEMINI_API_KEY` | [aistudio.google.com](https://aistudio.google.com/apikey) |
 | Copilot with OpenAI, Anthropic, OpenRouter or an endpoint of your own | `COPILOT_ENDPOINT_API_KEY` | the provider you choose |
+| Pi | `PI_PROVIDER_API_KEY` | the provider you choose |
 
 For DeepSeek Harness, `init` first asks whether the key is DeepSeek's or for an OpenAI-compatible endpoint of your
 own (vLLM, Open WebUI, LiteLLM), with its URL and, optionally, its models. For OpenCode it asks for the provider:
 OpenRouter, Anthropic, OpenAI, DeepSeek, OpenCode Zen, or an endpoint of your own. For Copilot it asks for GitHub
-(a [GitHub token](#copilots-github-token)), OpenAI, Anthropic, OpenRouter or an endpoint of your own. That goes into
+(a [GitHub token](#copilots-github-token)), OpenAI, Anthropic, OpenRouter or an endpoint of your own. For Pi it asks
+for the provider: OpenRouter, Anthropic, OpenAI, DeepSeek, Google, or an endpoint of your own. That goes into
 `serve.yml`'s `agents:` (see [serve.yml](#serveyml)).
 
 For Antigravity, use this key. Its Google sign-in also works (see [below](#a-sign-in-in-the-project)), but is likely
@@ -108,8 +110,8 @@ plan of its own, or use a provider's key. `init`, `login` and `doctor` all say s
 ### A sign-in in the project
 
 A subscription also works as a sign-in in the repository's project. At its end, `init` offers to do it: the
-agent's own terminal UI opens in a sandbox on the project, you sign in there (`/login` in Claude Code and Copilot)
-and quit.
+agent's own terminal UI opens in a sandbox on the project, you sign in there (`/login` in Claude Code, Copilot and
+Pi) and quit. In Pi, `/login` also takes a key for a provider `serve.yml` cannot name.
 `codeflower-gardener login OWNER/NAME` does the same later, or again.
 
 :::caution
@@ -123,6 +125,12 @@ person's entitlements with others, and a gardener answers issues and mentions fr
 personal Google sign-in in one is therefore likely a breach of those terms, which can cost you the account; it is your
 call. A Gemini API key is not affected. `init`, `login` and `doctor` all say so. Its terminal UI starts with a terms
 page whose box letting Google use your data is ticked; untick it if you do not want that.
+:::
+
+:::caution[Pi's account sign-ins]
+Pi's `/login` also signs in with an account (ChatGPT, Copilot, Google, xAI and others). A gardener answers other
+people's issues with that one person's subscription, which its provider's terms may not allow: check them, or use a
+provider's API key. `init`, `login` and `doctor` all say so.
 :::
 
 ## Making it reachable
@@ -199,6 +207,7 @@ repos:
 agents:                                       # what a key in secrets.env is for, where it is not plain
   opencode: {provider: openrouter}            # the provider of OpenCode's key
   copilot: {provider: anthropic}              # openai, anthropic, openrouter, or a base_url
+  pi: {provider: openrouter}                  # openrouter, anthropic, openai, deepseek, google, or a base_url
   dsh:
     base_url: https://llm.example.org/v1      # an OpenAI-compatible endpoint of your own
     models: [qwen3-coder-30b]                 # optional: else those it lists
@@ -207,4 +216,5 @@ agents:                                       # what a key in secrets.env is for
 The provider and endpoint are only here, never in a repository's config, where a change in a pull request could
 send the key to another server. In the repository's config, name the model as OpenCode does
 (`openrouter/qwen/qwen3-coder`, or `codeflower/<model>` on an endpoint of your own); for Copilot likewise
-(`anthropic/<model>`, `codeflower/<model>`), or one of GitHub's models by its name.
+(`anthropic/<model>`, `codeflower/<model>`), or one of GitHub's models by its name; for Pi, `openrouter/<model>` or
+`codeflower/<model>`.

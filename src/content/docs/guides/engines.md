@@ -53,7 +53,7 @@ Podman it also reviews the saved copies in the image folder. `--engine` picks th
 
 ### Agents
 
-The image carries no agents. DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot and Antigravity are installed
+The image carries no agents. DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot, Antigravity and Pi are installed
 next to it, in `~/codeflower/agents` (`agents_dir`), and mounted read-only into the sandbox: see
 [Installing agents](/guides/installing-agents/). `codeflower pull` updates the ones you installed or listed in
 `install_agents`.

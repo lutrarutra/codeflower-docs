@@ -24,8 +24,8 @@ by side, each with its own models, modes and settings; the chat's header shows i
   and every window with the chat open shows the same queue.
 - If a turn ends without finishing normally (the agent refuses, hits its limit, or fails), the queue **pauses** so the
   rest does not run unattended. It says why above the box; choose *Resume* to go on, or remove what you no longer want.
-- <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> **sends now**. With Claude Code and Codex, the agent reads it while it
-  works and keeps going (steering). A command Claude Code is running moves to the background and goes on, and it stops
+- <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> **sends now**. With Claude Code, Codex and Pi, the agent reads it while
+  it works and keeps going (steering). A command Claude Code is running moves to the background and goes on, and it stops
   it only if your message asks for that; Codex reads the message at its next step. With the others, the turn stops
   first, and a command running in it stops too.
 - *Stop* ends the agent's turn. Your queued messages go back into the box; queued actions and preview feedback stay,
@@ -87,13 +87,39 @@ and next to them those of a provider or endpoint from [config.yaml](/guides/sign
 `<provider>/<model>` or `codeflower/<model>`. GitHub still calls Copilot's support for chats like these (ACP) a public
 preview.
 
+Pi's model and thinking level are chat settings; the thinking level shows as the effort. Models of an endpoint from
+[config.yaml](/guides/sign-in/#endpoints-of-your-own) show as `codeflower/<model>`.
+
 ## Permissions and questions
 
 When the agent asks before doing something, a card shows what it wants to do, with its options (allow once,
 always, …) and *Cancel*. With DeepSeek Harness, a switch in the bar allows all of its requests in that chat
-(on by default). Questions the agent asks you (e.g. multiple choice) appear as forms. A subagent's requests and
-questions show in its parent's chat too, marked as the subagent's, and the subagent waits until you answer. While the agent
-waits for you, the chat and the sandbox are marked, and VS Code's status bar says *An agent needs you*.
+(on by default). Pi never asks: it runs every tool without permission prompts. Questions the agent asks you (e.g.
+multiple choice) appear as forms. A subagent's requests and questions show in its parent's chat too, marked as the
+subagent's, and the subagent waits until you answer. While the agent waits for you, the chat and the sandbox
+are marked, and VS Code's status bar says *An agent needs you*.
+
+## Pi packages
+
+Pi is extended with pi packages: extensions, skills, prompt templates and themes. They are Pi's plugins:
+
+- Add one, pinned to a version, in the Plugins view (VS Code, or the page's *Manage* → *Plugins…*), under
+  `plugins: {pi: [...]}` in [config.yaml](/reference/config/), or with
+  `codeflower plugins add --agent pi --project study42 npm:PACKAGE@VERSION`.
+- Sources are `npm:PACKAGE@VERSION`, `github:OWNER/REPO#REF`, `git:URL#REF` and `path:/absolute/path`.
+- Fetching runs Pi's own installer (`pi install`), with npm install scripts off, in a folder of its own. Switching
+  a package on lists it in the project's Pi settings; switching it off removes only what code flower added.
+- Packages installed with `pi install`, in the sandbox's shell or by asking Pi in a chat, stay, and show read-only in
+  the Plugins view.
+- A running agent picks up changes when it restarts.
+
+In a chat, a package's `select` and `confirm` dialogs show as permission questions, and its `notify` as a message.
+Its `input` and `editor` dialogs, widgets, status lines and custom UI do not show in the chat: use
+[`codeflower tui --agent pi`](/guides/terminal-ui/#a-sandbox-for-one-terminal-ui) for those.
+
+When the workspace has Pi settings or extensions of its own (`.pi/` settings, extensions, skills, prompts or MCP
+servers, or `.agents/skills`), the first Pi chat there asks once whether to trust them. The answer is kept in the
+project (Pi's `trust.json`) and applies to the Pi chats started after it; the chat that asked goes on without them.
 
 ## Actions
 
@@ -156,7 +182,7 @@ each other's way themselves:
 - **What the others do**: before big edits or a long workflow, an agent checks which chats are working, what they
   run now and which files they edited in the last 30 minutes (`codeflower-chat who`).
 - **Messages**: an agent can ask another chat, for example "are you changing qc.py?". A chat that is working gets the
-  message right away if its agent takes messages while it works (Claude Code, Codex and Copilot). Otherwise you are
+  message right away if its agent takes messages while it works (Claude Code, Codex, Copilot and Pi). Otherwise you are
   asked in the sending chat: **wake** the other chat (it starts a turn on the message now, or after the turn it is
   on), **queue** it (it goes along with your next message in that chat), or **skip** it. Replies come back the same
   way.

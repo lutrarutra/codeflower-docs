@@ -20,6 +20,7 @@ for a new chat opens its sign-in instead.
 | OpenCode | a terminal runs `opencode auth login`: a ChatGPT subscription, or a key for OpenAI, Anthropic, OpenRouter, OpenCode Zen and others |
 | Antigravity | a personal Google account (a terminal shows a link: sign in there, then paste the code it gives), or a Gemini API key in config.yaml or the project's settings |
 | Copilot | a GitHub account with a Copilot plan (a terminal runs `copilot login --device-code`: open the link and enter the code), or, in config.yaml or the project's settings, a GitHub token, a provider's API key or an endpoint of your own |
+| Pi | a terminal runs pi: type `/login`, then add an API key for any of pi's providers or sign in with an account (ChatGPT, Copilot, Google, xAI and others); or, in config.yaml or the project's settings, a provider's API key or an endpoint of your own |
 
 Terminal sign-ins run in a terminal in the dialog; links it prints become buttons, and codes it asks for get a
 field. The sandbox needs to reach the agent's service, which a
@@ -32,6 +33,12 @@ Copilot signs in with any GitHub account that has a Copilot plan: Free, Pro, Pro
 Education. The sandbox has no credential store, so the sign-in is saved in plain text in the project
 (`harness/copilot/config.json`), where the agent can read it. `GH_TOKEN` or `GITHUB_TOKEN` given to the sandbox (for
 `gh`, with `--env`) are not passed to Copilot, so they cannot take the place of its sign-in.
+
+Pi's dialog offers *Sign in in pi*, which opens pi in a terminal: type `/login` there. Signing in with an account
+uses your subscription in a tool its provider may not allow: check the provider's terms first, or use an API key.
+Pi has no Claude subscription sign-in. What you add there is kept in the project (`harness/pi/auth.json`), where the
+agent can read it; a key for anthropic, openai, openrouter, deepseek or google in config.yaml or the project's
+settings stays outside (see [API keys](#api-keys)).
 
 ## Endpoints of your own
 
@@ -59,7 +66,7 @@ In VS Code, *Sign in…* on the worker asks step by step: the URL, the key, then
 the endpoint lists (or typed, separated by commas, when it lists none), and the effort values. Testing the
 connection, each model's settings and editing what is saved are on the app's page.
 
-dsh, OpenCode and Copilot can also take an endpoint from config.yaml, or from a project's settings, instead of the dialog:
+dsh, OpenCode, Copilot and Pi can also take an endpoint from config.yaml, or from a project's settings, instead of the dialog:
 
 ```yaml
 agents:
@@ -74,8 +81,10 @@ is. For OpenCode, give `provider` too to name it (else it is `codeflower`), and 
 `codeflower/<model>`. For Copilot likewise: its models are offered next to GitHub's, as `<provider>/<model>` or
 `codeflower/<model>`, and without a GitHub sign-in or token new chats start on the endpoint's first model, so no
 Copilot plan is needed. Copilot offers only the models it is told of: without `models`, those the endpoint lists
-when the sandbox starts. The app reaches the endpoint with the key, so with network isolation the sandbox does not need
-to reach it; without a key the sandbox reaches it itself, and isolation allows its host.
+when the sandbox starts. For Pi, the models show as `codeflower/<model>` (or `<provider>/<model>` when `provider`
+names it), and a new chat starts on the first one unless Pi has a key of its own. The app reaches the endpoint with
+the key, so with network isolation the sandbox does not need to reach it; without a key the sandbox reaches it
+itself, and isolation allows its host.
 
 ## API keys
 
@@ -101,8 +110,9 @@ The agents never get credentials as environment variables, but they can read the
 
 To sign a project out, delete that agent's folder in the project (e.g. `harness/claude`) while no sandbox of the
 project runs. Antigravity keeps its files in `home/.gemini` instead; delete
-`home/.gemini/antigravity-cli/antigravity-oauth-token` to sign it out. For Copilot, delete
-`harness/copilot/config.json`.
+`home/.gemini/antigravity-cli/antigravity-oauth-token-unified` (before 1.5.31: `antigravity-oauth-token`) to sign
+it out. For Copilot, delete
+`harness/copilot/config.json`; for Pi, `harness/pi/auth.json`.
 
 ## Antigravity and Google's terms
 

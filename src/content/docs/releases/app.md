@@ -7,6 +7,16 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.0
+
+*2026-12-17*
+
+- New agent: Pi. Set `agents.pi.provider` (anthropic, deepseek, google, openai or openrouter) with its API key, which the key proxy keeps outside the sandbox, or `base_url` for an endpoint of your own. `plugins: {pi: [...]}` and `codeflower plugins add --agent pi` add pinned pi packages, and `codeflower tui --agent pi` opens pi's terminal UI.
+- `codeflower task` has the agent's work checked by a fresh session of the same agent each time it stops (`--verify agent`, the default), and sends it back with what is missing. `--verify self` trusts the agent's own report, as before. `--native-goal` also gives the task to agents that have one as their own `/goal`. `result.json` records each check's verdict.
+- `codeflower projects export`, also with `--dry-run`, shows progress while it looks at the workspace and stops on Ctrl+C.
+- A config whose `api_key_env` names a variable that is not set says where to set it.
+- The app's window has the Focus board (ui 0.55.0). Sandboxes run image 0.53.0.
+
 ## v0.54.0
 
 *2026-12-17*

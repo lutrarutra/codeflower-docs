@@ -22,7 +22,7 @@
             "type": "string"
           },
           "base_url": {
-            "description": "An OpenAI-compatible endpoint of your own (vLLM, Open WebUI, LiteLLM, …), for dsh, OpenCode and Copilot, such as https://llm.example.org/v1. The key, if any, is for it.",
+            "description": "An OpenAI-compatible endpoint of your own (vLLM, Open WebUI, LiteLLM, …), for dsh, OpenCode, Copilot and Pi, such as https://llm.example.org/v1. The key, if any, is for it.",
             "type": "string"
           },
           "effort": {
@@ -52,7 +52,7 @@
             "type": "object"
           },
           "provider": {
-            "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url. For Copilot: openai, anthropic or openrouter, whose models it offers next to GitHub's.",
+            "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url. For Copilot: openai, anthropic or openrouter, whose models it offers next to GitHub's. For Pi: anthropic, openai, openrouter, deepseek or google (a key of another provider goes into pi itself: Sign in…), or a name of your own with base_url.",
             "type": "string"
           },
           "telemetry": {
@@ -70,7 +70,8 @@
           "dsh",
           "opencode",
           "antigravity",
-          "copilot"
+          "copilot",
+          "pi"
         ]
       },
       "type": "object"
@@ -161,7 +162,7 @@
       "type": "object"
     },
     "install_agents": {
-      "description": "The agents to install with the image, by id (dsh, claude, codex, opencode, copilot, antigravity): `codeflower pull` and each sandbox's start install the version the image needs, as they do for every agent already in agents_dir. `codeflower agents add` and `remove` change this list.",
+      "description": "The agents to install with the image, by id (dsh, claude, codex, opencode, copilot, antigravity, pi): `codeflower pull` and each sandbox's start install the version the image needs, as they do for every agent already in agents_dir. `codeflower agents add` and `remove` change this list.",
       "items": {
         "type": "string"
       },

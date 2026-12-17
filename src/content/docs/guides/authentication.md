@@ -29,7 +29,8 @@ So for data, code or web pages that others wrote, use an API key, with a spendin
 ## A subscription sign-in
 
 Claude Code (a Claude subscription), Codex (ChatGPT), OpenCode (ChatGPT, and others), Antigravity (a personal
-Google account) and Copilot (a GitHub account with a Copilot plan) sign in with your subscription. DeepSeek Harness has no sign-in: it takes a key. You sign in from
+Google account), Copilot (a GitHub account with a Copilot plan) and Pi (ChatGPT, Copilot, Google, xAI and others, but
+not Claude) sign in with your subscription. DeepSeek Harness has no sign-in: it takes a key. You sign in from
 the sandbox's *Manage* page or VS Code's *Agents* node; [Signing in agents](/guides/sign-in/) shows how for each
 agent.
 
@@ -106,6 +107,8 @@ What stays in the sandbox all the same:
 - [Copilot's GitHub token](#copilots-github-token).
 - An OpenCode key for a provider the proxy does not know: it knows `openrouter`, `anthropic`, `openai`, `deepseek`,
   `opencode` (OpenCode Zen) and an endpoint of your own (`base_url`).
+- A key for one of Pi's other providers: the proxy knows `anthropic`, `openai`, `openrouter`, `deepseek`, `google`
+  and an endpoint of your own. Add another provider's key with Pi's `/login`, which keeps it in the project.
 - Keys typed into a sign-in dialog or the *Manage* page, rather than given here: they are kept in the project.
 - A sign-in already in the project takes the place of the key; delete it to use the key.
 
@@ -127,14 +130,17 @@ agents:
   copilot:
     provider: openrouter                   # openai, anthropic or openrouter: their models next to GitHub's
     api_key_env: OPENROUTER_API_KEY
+  pi:
+    provider: anthropic                    # anthropic, openai, openrouter, deepseek or google
+    api_key_env: ANTHROPIC_API_KEY
 ```
 
 Copilot's key with `provider` (`openai`, `anthropic` or `openrouter`) is for that provider, whose models Copilot then
 offers next to GitHub's, and it stays outside the sandbox; no Copilot plan is needed for them. Another provider needs
 `base_url`. `models` lists the provider's models to offer, else all it serves; without a GitHub sign-in or token, new
 chats start on the first, so list the one you want first (`models: [openrouter/free]`) rather than leave it to the
-provider's list, whose first may be an expensive model. DeepSeek Harness, OpenCode and Copilot can also use an OpenAI-compatible endpoint of your own, such as vLLM on your cluster,
-with `base_url` and, optionally, `models`; see [Signing in agents](/guides/sign-in/#endpoints-of-your-own).
+provider's list, whose first may be an expensive model. DeepSeek Harness, OpenCode, Copilot and Pi can also use an
+OpenAI-compatible endpoint of your own, such as vLLM on your cluster, with `base_url` and, optionally, `models`; see [Signing in agents](/guides/sign-in/#endpoints-of-your-own).
 
 ### For one project: its settings
 

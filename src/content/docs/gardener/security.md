@@ -37,8 +37,9 @@ These are in the sandbox, where the agent can read them:
 
 `doctor` warns about each of them, about a sign-in in the project that takes the place of an API key, and about
 Antigravity's sign-in, which is likely against Google's terms here (see [set-up](/gardener/set-up/#a-sign-in-in-the-project)),
-and about Copilot's GitHub token or sign-in, which should be a machine account's (see
-[set-up](/gardener/set-up/#copilots-github-token)).
+about Copilot's GitHub token or sign-in, which should be a machine account's (see
+[set-up](/gardener/set-up/#copilots-github-token)), and about an account signed in with Pi's `/login`, whose
+provider's terms may not allow a gardener.
 
 ## Prompt injection
 

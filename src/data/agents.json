@@ -112,5 +112,30 @@
       "openrouter.ai"
     ],
     "costEstimate": false
+  },
+  {
+    "id": "pi",
+    "name": "Pi",
+    "description": "A minimal agent you extend with pi packages (Plugins…). Any provider with an API key, or a model on the cluster.",
+    "credentialVariables": [
+      "ANTHROPIC_API_KEY",
+      "OPENAI_API_KEY",
+      "OPENROUTER_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "GEMINI_API_KEY",
+      "OPENCODE_API_KEY",
+      "MISTRAL_API_KEY",
+      "GROQ_API_KEY",
+      "XAI_API_KEY",
+      "CODEFLOWER_PI_API_KEY"
+    ],
+    "providerHosts": [
+      "api.anthropic.com",
+      "api.openai.com",
+      "openrouter.ai",
+      "api.deepseek.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "costEstimate": false
   }
 ]

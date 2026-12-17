@@ -3,9 +3,10 @@ title: Installing agents
 description: Which agents are installed, how to add, update and remove them, and installing them on clusters and with plain Docker.
 ---
 
-The sandbox image carries no agents. DeepSeek Harness (dsh), Claude Code, Codex, OpenCode, Copilot and Antigravity
-are installed next to it, each downloaded unmodified from its publisher, once per machine. That keeps the image
-small, and an agent update does not download the whole image again.
+The sandbox image carries no agents. DeepSeek Harness (dsh), Claude Code, Codex, OpenCode, Copilot, Antigravity and
+Pi are installed next to it, each downloaded unmodified from its publisher, once per machine. That keeps the image
+small, and an agent update does not download the whole image again. For Pi, the image carries only `pi-acp`, the
+community adapter code flower runs its chats with; Pi itself is installed like the others.
 
 Each sandbox image names the version of each agent it was tested with. The app installs those versions into the
 agents folder, `~/codeflower/agents` by default, and mounts the folder **read-only** into every sandbox: an agent in a
@@ -28,7 +29,7 @@ Choose one of three ways:
 install_agents: [claude, copilot]
 ```
 
-The agents are `dsh`, `claude`, `codex`, `opencode`, `copilot` and `antigravity`. A sandbox with none installed
+The agents are `dsh`, `claude`, `codex`, `opencode`, `copilot`, `antigravity` and `pi`. A sandbox with none installed
 starts, and offers to install them.
 
 ## Updates
@@ -36,7 +37,8 @@ starts, and offers to install them.
 An app update runs a newer sandbox image, which may name newer agent versions. Every agent you have installed, and
 every agent under `install_agents`, is brought to the image's versions when a sandbox starts (the start waits for the
 download) and when you run `codeflower pull`. With no agent installed or listed, `codeflower pull` downloads only the
-image and says how to install one.
+image and says how to install one. Pi runs with its own update checks and catalog refreshes off, and `pi update` in
+the sandbox only says that the image sets Pi's version.
 
 A [task](/guides/sandbox-run-task/) or [terminal UI](/guides/terminal-ui/) with an agent you have never installed
 stops and asks you to install it or add it first.
