@@ -2,7 +2,7 @@
 title: "codeflower audit verify"
 description: "Check a sealed audit folder"
 sidebar:
-  order: 9
+  order: 15
   label: "audit verify"
 ---
 

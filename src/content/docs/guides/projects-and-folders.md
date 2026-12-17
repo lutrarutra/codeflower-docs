@@ -167,7 +167,11 @@ codeflower projects copy study42 study42-v2  # try something without changing th
 codeflower projects move study42 study42-old # rename it; also takes a folder elsewhere
 codeflower projects move-workspace study42 /scratch/me/workspaces  # its workspace only
 codeflower projects remove study42-v2        # asks first; --yes to skip the question
+codeflower projects export study42           # its code and environment recipe, for another computer
 ```
+
+To set a project up on another computer, export it there instead of copying the folder: see
+[Move a project to another computer](/guides/move-a-project/).
 
 A copy gets its own key and certificate, so the original's links do not open it, and any free port. A moved
 project keeps its key and port. Removing a project deletes its chats, sign-ins, environment and workspace, but not

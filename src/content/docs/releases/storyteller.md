@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.9.1
+
+*2026-12-17*
+
+- The skill's description is valid YAML again, so agents that read it strictly, such as Copilot, load the skill.
+
 ## v0.9.0
 
 *2026-12-15*

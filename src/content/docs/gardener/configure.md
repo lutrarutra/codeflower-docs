@@ -15,7 +15,7 @@ gives editors completion.
 version: 1
 
 defaults:                   # every section below can override any of these
-  agent: claude             # claude, codex, dsh, opencode or antigravity
+  agent: claude             # claude, codex, dsh, opencode, antigravity or copilot
   model: opus
   effort: high
   max_rounds: 3             # turns per run at most: the first, plus being sent back to unfinished work
@@ -65,8 +65,8 @@ complete setups: a dependency upgrade, and a security review with issue runs.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `agent` | `claude` | `claude`, `codex`, `dsh` (DeepSeek Harness), `opencode` or `antigravity` |
-| `model` | the agent's | as the agent names it, for example `opus`; for OpenCode, `provider/model` |
+| `agent` | `claude` | `claude`, `codex`, `dsh` (DeepSeek Harness), `opencode`, `antigravity` or `copilot` |
+| `model` | the agent's | as the agent names it, for example `opus`; for OpenCode, `provider/model`; for Copilot, a GitHub model's name or `provider/model` |
 | `effort` | the agent's | a reasoning effort the agent offers (`low`, `medium`, `high`, `max`) |
 | `max_rounds` | `3` | turns per run at most: the first, plus each time the agent is sent back to unfinished work |
 | `timeout` | `60m` | how long a run may take, for example `90m` or `1h30m` |

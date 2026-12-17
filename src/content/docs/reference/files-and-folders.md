@@ -12,7 +12,7 @@ description: Where code flower keeps projects, images, settings and state on you
 | `~/codeflower/projects/NAME.allowed-hosts.txt` | the project's [network allowlist](/guides/network-isolation/#the-allowlist-file) |
 | `~/codeflower/projects/NAME/tasks/ID/` | a [task](/guides/sandbox-run-task/#task)'s runs, for `--continue` |
 | `~/codeflower/images/` | Apptainer images, and Podman's saved copies when you choose the folder (`image_dir`, `CODEFLOWER_IMAGE_DIR`) |
-| `~/codeflower/agents/` | Claude Code and Antigravity, downloaded for the sandbox; next to the image folder (`CODEFLOWER_AGENTS_DIR`) |
+| `~/codeflower/agents/` | the installed agents, one folder per version, mounted read-only into sandboxes; next to the image folder (`agents_dir`, `CODEFLOWER_AGENTS_DIR`) |
 | `~/.codeflower/` | the config directory: [config.yaml](/reference/config/), `skills/`, `icons/`, `tunnel/` |
 
 ## In the system's settings folder

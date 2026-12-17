@@ -7,6 +7,17 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.52.0
+
+*2026-12-17*
+
+- The image no longer contains any agent, so it is about 0.9 GB to download instead of 1.5 GB, and updating an agent no longer downloads the whole runtime again. It pins each agent's version, and `codeflower-agents` installs them, unmodified, into the agent store the app mounts. With plain Docker, mount a volume at `/opt/codeflower/agent-store` and run `codeflower-agents install`.
+- New agent: GitHub Copilot CLI 1.0.127. It signs in with a GitHub device code in a terminal and restarts by itself once signed in. It shows its plan's quota and takes messages while it works. `codeflower tui` opens its terminal UI.
+- Codex runs in Full access only. Its other modes run commands in a sandbox of their own, where code flower's commands failed.
+- Chats can work side by side: `codeflower-chat who` lists the other chats, what they run and which files they edited, and `codeflower-chat send` asks one of them something. A chat that is working gets the message during its turn if its agent can take it. Otherwise you choose whether to wake it, give it with your next message there, or skip it. When two chats edit the same file, the later one is told.
+- The Export check action gets a project ready to move to another computer: it checks where the files are, moves stray ones, and writes `EXPORT.md`, which says how to rerun the project and how to get back what an export leaves out. Agents now keep code in `scripts/`, data in `data/` and small tables in `results/`. An imported project's `IMPORTED.md` is the first thing the agent reads, and `codeflower-env-restore` rebuilds its environments from the recipe.
+- storyteller 0.9.1 and ui 0.54.0.
+
 ## v0.51.0
 
 *2026-12-15*

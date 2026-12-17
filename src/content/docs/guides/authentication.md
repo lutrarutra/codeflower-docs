@@ -1,15 +1,16 @@
 ---
 title: Authentication
-description: How the agents get their credentials (a subscription sign-in, Claude's setup token, or an API key for every project or one) and which keeps them safest.
+description: How the agents get their credentials (a subscription sign-in, Claude's setup token, Copilot's GitHub token, or an API key for every project or one) and which keeps them safest.
 ---
 
-Each agent needs a credential for its maker's service. code flower takes three kinds, and where each one ends up
+Each agent needs a credential for its maker's service. code flower takes these kinds, and where each one ends up
 decides whether the agent itself can read it:
 
 | Credential | Where it is kept | Can the agent read it? |
 | --- | --- | --- |
-| [A subscription sign-in](#a-subscription-sign-in): Claude, ChatGPT, a Google account | the agent's files in the project | yes, with its refresh token |
+| [A subscription sign-in](#a-subscription-sign-in): Claude, ChatGPT, a Google account, GitHub | the agent's files in the project | yes, with its refresh token |
 | [Claude's setup token](#claudes-setup-token) (`claude setup-token`) | Claude Code's settings in the project | yes: one long-lived token |
+| [Copilot's GitHub token](#copilots-github-token) | Copilot's environment in the sandbox | yes: one token |
 | [An API key](#api-keys), for [every project](#for-every-project-configyaml) or [one](#for-one-project-its-settings) | with the app, outside the sandbox | no: the agent gets a placeholder |
 
 :::caution[An API key is the safest credential]
@@ -27,8 +28,8 @@ So for data, code or web pages that others wrote, use an API key, with a spendin
 
 ## A subscription sign-in
 
-Claude Code (a Claude subscription), Codex (ChatGPT), OpenCode (ChatGPT, and others) and Antigravity (a personal
-Google account) sign in with your subscription. DeepSeek Harness has no sign-in: it takes a key. You sign in from
+Claude Code (a Claude subscription), Codex (ChatGPT), OpenCode (ChatGPT, and others), Antigravity (a personal
+Google account) and Copilot (a GitHub account with a Copilot plan) sign in with your subscription. DeepSeek Harness has no sign-in: it takes a key. You sign in from
 the sandbox's *Manage* page or VS Code's *Agents* node; [Signing in agents](/guides/sign-in/) shows how for each
 agent.
 
@@ -56,6 +57,22 @@ route requests made with subscription credentials, so it cannot stay outside. Th
 better choice than a sign-in for runs nobody watches, such as [batch tasks](/guides/sandbox-run-task/#task), since it
 is one token that you can revoke at Anthropic, and a sign-in in the project takes its place (delete the sign-in to
 use the token).
+
+## Copilot's GitHub token
+
+Instead of signing in, Copilot can use a fine-grained GitHub token with the *Copilot Requests* permission (make one
+at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)); classic
+tokens (`ghp_`) are refused. Give it as Copilot's key, with no `provider` or `base_url`:
+
+```yaml
+agents:
+  copilot:
+    api_key_env: COPILOT_GITHUB_TOKEN     # the variable you put the token in
+```
+
+It goes into the sandbox, where the agent can read it: Copilot trades the token for tokens of its own, so the app
+cannot keep it outside. The sandbox's startup says so ("a GitHub token … in the sandbox where the agent can read
+it"). A GitHub sign-in already in the project takes its place (delete `harness/copilot/config.json` to use the token).
 
 ## API keys
 
@@ -86,6 +103,7 @@ agents:
 What stays in the sandbox all the same:
 
 - A key with `key_proxy: false`, which you set to put the key into the sandbox.
+- [Copilot's GitHub token](#copilots-github-token).
 - An OpenCode key for a provider the proxy does not know: it knows `openrouter`, `anthropic`, `openai`, `deepseek`,
   `opencode` (OpenCode Zen) and an endpoint of your own (`base_url`).
 - Keys typed into a sign-in dialog or the *Manage* page, rather than given here: they are kept in the project.
@@ -106,9 +124,16 @@ agents:
     api_key_env: OPENROUTER_API_KEY
   antigravity:
     api_key_env: GEMINI_API_KEY            # a Gemini API key from Google AI Studio
+  copilot:
+    provider: openrouter                   # openai, anthropic or openrouter: their models next to GitHub's
+    api_key_env: OPENROUTER_API_KEY
 ```
 
-DeepSeek Harness and OpenCode can also use an OpenAI-compatible endpoint of your own, such as vLLM on your cluster,
+Copilot's key with `provider` (`openai`, `anthropic` or `openrouter`) is for that provider, whose models Copilot then
+offers next to GitHub's, and it stays outside the sandbox; no Copilot plan is needed for them. Another provider needs
+`base_url`. `models` lists the provider's models to offer, else all it serves; without a GitHub sign-in or token, new
+chats start on the first, so list the one you want first (`models: [openrouter/free]`) rather than leave it to the
+provider's list, whose first may be an expensive model. DeepSeek Harness, OpenCode and Copilot can also use an OpenAI-compatible endpoint of your own, such as vLLM on your cluster,
 with `base_url` and, optionally, `models`; see [Signing in agents](/guides/sign-in/#endpoints-of-your-own).
 
 ### For one project: its settings
@@ -144,8 +169,8 @@ Safest first:
 
 1. **An API key**, in config.yaml or the project's settings, with a spending limit at the provider; or a model on
    your own endpoint. It never enters the sandbox.
-2. **Claude's setup token**, for a Claude subscription. The agent can read it, but it is one token you can revoke,
-   without a refresh token.
+2. **Claude's setup token**, for a Claude subscription, or **a GitHub token** for Copilot. The agent can read it,
+   but it is one token you can revoke, without a refresh token.
 3. **A sign-in in the sandbox.** The agent can read it, refresh token included.
 
 For your own data on your own machine, a sign-in is fine. For data, repositories or web pages that others wrote,

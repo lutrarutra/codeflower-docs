@@ -51,13 +51,12 @@ sandbox or container uses (running or stopped), images a project's saved setting
 config.yaml or `CODEFLOWER_IMAGE`/`CODEFLOWER_IMAGE_TAG` choose, and anything newer than the app's release. With
 Podman it also reviews the saved copies in the image folder. `--engine` picks the engine, as for `pull`.
 
-### Claude Code and Antigravity
+### Agents
 
-The licenses of Claude Code and Antigravity do not allow passing them on in an image, so the app downloads the
-version the image needs (Claude Code from npm, Antigravity from Google, checked against the hash the image names) into
-`agents` next to the image folder (`~/codeflower/agents`, or `CODEFLOWER_AGENTS_DIR`), and mounts it read-only into the
-sandbox. `codeflower pull` downloads them too. A sandbox that cannot download one starts without that agent, unless
-it is the only agent the sandbox runs.
+The image carries no agents. DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot and Antigravity are installed
+next to it, in `~/codeflower/agents` (`agents_dir`), and mounted read-only into the sandbox: see
+[Installing agents](/guides/installing-agents/). `codeflower pull` updates the ones you installed or listed in
+`install_agents`.
 
 ## Resources
 

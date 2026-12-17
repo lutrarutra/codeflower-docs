@@ -81,6 +81,12 @@ added at [sign-in](/guides/sign-in/), not every model the endpoint serves. The e
 marked *thinks*, with the effort values given there. To change either, use *Edit keys and models…* on the sandbox's
 *Manage* page; the agent restarts with them.
 
+Copilot's modes are Agent, Plan and Autopilot, and its permissions setting (Manual, Assisted, Allow All) says how much
+it asks before running shell commands and editing files. Its picker offers GitHub's models for your Copilot plan,
+and next to them those of a provider or endpoint from [config.yaml](/guides/sign-in/#endpoints-of-your-own), as
+`<provider>/<model>` or `codeflower/<model>`. GitHub still calls Copilot's support for chats like these (ACP) a public
+preview.
+
 ## Permissions and questions
 
 When the agent asks before doing something, a card shows what it wants to do, with its options (allow once,
@@ -97,7 +103,9 @@ write a methods section, save a checkpoint, or wrap up. See [all chat actions](/
 ## Usage
 
 The meter shows how full the agent's context is, the chat's tokens (and estimated cost, for Claude Code and
-OpenCode), and your login's quota windows with when they reset. A sandbox nearly out of quota turns orange in VS
+OpenCode), and your login's quota windows with when they reset. For Copilot signed in with GitHub (or a GitHub
+token), that is *Monthly*: the share of your plan's monthly allowance used, with its reset date, and any additional
+usage past it; an unlimited plan shows as unlimited. A sandbox nearly out of quota turns orange in VS
 Code's worker list.
 
 ## Several windows at once
@@ -139,6 +147,31 @@ Agents can work with the project's other chats through `codeflower-chat`:
 
 Each fork or new chat an agent wants asks you first, in its chat, with the agent, the title and the first message.
 If you allow it, the new chat starts working on its own and shows in the list of chats, where you can open it.
+
+## Chats working side by side
+
+Several chats, with different agents, can work in a sandbox at the same time, on the same files. They keep out of
+each other's way themselves:
+
+- **What the others do**: before big edits or a long workflow, an agent checks which chats are working, what they
+  run now and which files they edited in the last 30 minutes (`codeflower-chat who`).
+- **Messages**: an agent can ask another chat, for example "are you changing qc.py?". A chat that is working gets the
+  message right away if its agent takes messages while it works (Claude Code, Codex and Copilot). Otherwise you are
+  asked in the sending chat: **wake** the other chat (it starts a turn on the message now, or after the turn it is
+  on), **queue** it (it goes along with your next message in that chat), or **skip** it. Replies come back the same
+  way.
+- **The same file**: when a chat edits a file another chat edited in the last 30 minutes, one of them gets a note
+  and can ask the other. Nothing is locked. Only the agents' own edits count, not files a command or a script
+  wrote.
+
+Messages between chats and these notes show as lines apart from your messages and the agent's, open in the chat
+and folded in [focus mode](#only-the-messages). A queued message waits in the chat's queue until your next
+message, and you can remove it there. An agent answers another chat's message and goes on with what you asked;
+it does not take on work for another chat unless you ask.
+
+[Orchestrated chats](/guides/orchestrator/) show in the list as working, but other chats cannot message them,
+and an executor hears nothing of the others. To turn all of this off, set `chat_messages: false` in the
+[config](/reference/config/); it applies to the sandboxes started after.
 
 
 ## Waiting for something

@@ -73,11 +73,13 @@ key to its requests. Give the key a spending limit at the provider.
 | DeepSeek Harness on an endpoint of your own | `DSH_ENDPOINT_API_KEY` | the endpoint (it may take none) |
 | OpenCode | `OPENCODE_PROVIDER_API_KEY` | the provider you choose |
 | Antigravity | `GEMINI_API_KEY` | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| Copilot with OpenAI, Anthropic, OpenRouter or an endpoint of your own | `COPILOT_ENDPOINT_API_KEY` | the provider you choose |
 
 For DeepSeek Harness, `init` first asks whether the key is DeepSeek's or for an OpenAI-compatible endpoint of your
 own (vLLM, Open WebUI, LiteLLM), with its URL and, optionally, its models. For OpenCode it asks for the provider:
-OpenRouter, Anthropic, OpenAI, DeepSeek, OpenCode Zen, or an endpoint of your own. Both go into `serve.yml`'s
-`agents:` (see [serve.yml](#serveyml)).
+OpenRouter, Anthropic, OpenAI, DeepSeek, OpenCode Zen, or an endpoint of your own. For Copilot it asks for GitHub
+(a [GitHub token](#copilots-github-token)), OpenAI, Anthropic, OpenRouter or an endpoint of your own. That goes into
+`serve.yml`'s `agents:` (see [serve.yml](#serveyml)).
 
 For Antigravity, use this key. Its Google sign-in also works (see [below](#a-sign-in-in-the-project)), but is likely
 against Google's terms here.
@@ -89,10 +91,25 @@ For Claude Code with a Claude subscription: a token from `claude setup-token` (`
 requests made with subscription credentials, so code flower cannot keep it outside. It is still better than a
 sign-in: one long-lived token, without a refresh token.
 
+### Copilot's GitHub token
+
+For Copilot with a Copilot plan: a fine-grained GitHub token with only the *Copilot Requests* permission
+(`COPILOT_GITHUB_TOKEN`, from
+[github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new); classic
+`ghp_` tokens do not work), kept in `secrets.env`. It goes into the sandbox, where the agent can read it: Copilot
+trades it for tokens of its own, so code flower cannot keep it outside.
+
+:::caution[Use a machine account for Copilot]
+A gardener answers other people's issues with one person's Copilot plan, while GitHub allows one person per account
+and forbids excessive automated bulk activity. Make the token, or sign in, with a machine account that has a Copilot
+plan of its own, or use a provider's key. `init`, `login` and `doctor` all say so.
+:::
+
 ### A sign-in in the project
 
 A subscription also works as a sign-in in the repository's project. At its end, `init` offers to do it: the
-agent's own terminal UI opens in a sandbox on the project, you sign in there (`/login` in Claude Code) and quit.
+agent's own terminal UI opens in a sandbox on the project, you sign in there (`/login` in Claude Code and Copilot)
+and quit.
 `codeflower-gardener login OWNER/NAME` does the same later, or again.
 
 :::caution
@@ -181,6 +198,7 @@ repos:
   - OWNER/NAME
 agents:                                       # what a key in secrets.env is for, where it is not plain
   opencode: {provider: openrouter}            # the provider of OpenCode's key
+  copilot: {provider: anthropic}              # openai, anthropic, openrouter, or a base_url
   dsh:
     base_url: https://llm.example.org/v1      # an OpenAI-compatible endpoint of your own
     models: [qwen3-coder-30b]                 # optional: else those it lists
@@ -188,4 +206,5 @@ agents:                                       # what a key in secrets.env is for
 
 The provider and endpoint are only here, never in a repository's config, where a change in a pull request could
 send the key to another server. In the repository's config, name the model as OpenCode does
-(`openrouter/qwen/qwen3-coder`, or `codeflower/<model>` on an endpoint of your own).
+(`openrouter/qwen/qwen3-coder`, or `codeflower/<model>` on an endpoint of your own); for Copilot likewise
+(`anthropic/<model>`, `codeflower/<model>`), or one of GitHub's models by its name.

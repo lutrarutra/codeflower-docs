@@ -2,7 +2,7 @@
 title: "codeflower jobs log"
 description: "Print a job's output"
 sidebar:
-  order: 21
+  order: 27
   label: "jobs log"
 ---
 

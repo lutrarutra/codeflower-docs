@@ -2,7 +2,7 @@
 title: "codeflower plugins enable"
 description: "Switch a plugin on for a project"
 sidebar:
-  order: 26
+  order: 32
   label: "plugins enable"
 ---
 

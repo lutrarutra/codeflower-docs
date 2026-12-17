@@ -10,7 +10,7 @@
         "description": "Holds the defaults for one agent.",
         "properties": {
           "api_key": {
-            "description": "The agent's API key, written here. Set at most one of api_key, api_key_env and api_key_file; config.yaml must then not be readable by other users. A subscription login in the project is kept.",
+            "description": "The agent's API key, written here. Set at most one of api_key, api_key_env and api_key_file; config.yaml must then not be readable by other users. A subscription login in the project is kept. For Copilot without provider or base_url, a fine-grained GitHub token with the Copilot Requests permission (not a classic ghp_ one), which goes into the sandbox, where the agent can read it.",
             "type": "string"
           },
           "api_key_env": {
@@ -22,7 +22,7 @@
             "type": "string"
           },
           "base_url": {
-            "description": "An OpenAI-compatible endpoint of your own (vLLM, Open WebUI, LiteLLM, …), for dsh and OpenCode, such as https://llm.example.org/v1. The key, if any, is for it.",
+            "description": "An OpenAI-compatible endpoint of your own (vLLM, Open WebUI, LiteLLM, …), for dsh, OpenCode and Copilot, such as https://llm.example.org/v1. The key, if any, is for it.",
             "type": "string"
           },
           "effort": {
@@ -38,7 +38,7 @@
             "type": "string"
           },
           "models": {
-            "description": "The endpoint's models to offer; without them, those its GET /models lists when the sandbox starts.",
+            "description": "The endpoint's models to offer; without them, those its GET /models lists when the sandbox starts. For Copilot also with provider: without a GitHub sign-in, new chats start on the first.",
             "items": {
               "type": "string"
             },
@@ -52,11 +52,11 @@
             "type": "object"
           },
           "provider": {
-            "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url.",
+            "description": "For OpenCode, which of its providers the key is for, by OpenCode's name (openrouter, anthropic, openai, deepseek, opencode, …), or a name of your own with base_url. For Copilot: openai, anthropic or openrouter, whose models it offers next to GitHub's.",
             "type": "string"
           },
           "telemetry": {
-            "description": "True lets an agent that sends its maker telemetry (Antigravity) do so; code flower turns it off otherwise. Some of Antigravity's models from other makers need it on.",
+            "description": "True lets an agent that sends its maker telemetry (Antigravity, Copilot) do so; code flower turns it off otherwise. Some of Antigravity's models from other makers need it on.",
             "type": "boolean"
           }
         },
@@ -69,10 +69,19 @@
           "codex",
           "dsh",
           "opencode",
-          "antigravity"
+          "antigravity",
+          "copilot"
         ]
       },
       "type": "object"
+    },
+    "agents_dir": {
+      "description": "The folder of the agents the sandboxes run from outside the image, when $CODEFLOWER_AGENTS_DIR is not set (default: agents next to the image folder, ~/codeflower/agents). Each sandbox mounts it read-only; the image's codeflower-agents installs into it (`codeflower agents install`, or Install in a window). On a cluster, a folder the login and compute nodes share.",
+      "type": "string"
+    },
+    "chat_messages": {
+      "description": "Whether the chats of a sandbox see what the others do (codeflower-chat who), message each other (codeflower-chat send), and hear when another chat edited a file they edit (default true). False turns all of it off in the sandboxes started from now on.",
+      "type": "boolean"
     },
     "client": {
       "additionalProperties": false,
@@ -150,6 +159,13 @@
         }
       },
       "type": "object"
+    },
+    "install_agents": {
+      "description": "The agents to install with the image, by id (dsh, claude, codex, opencode, copilot, antigravity): `codeflower pull` and each sandbox's start install the version the image needs, as they do for every agent already in agents_dir. `codeflower agents add` and `remove` change this list.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
     "isolate_network": {
       "description": "Start the command line's sandboxes as with --isolate-network.",

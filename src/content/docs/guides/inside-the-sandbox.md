@@ -13,8 +13,9 @@ The sandbox image is Debian with:
 - command-line tools: jq, less, file, xxd, wget, rsync, tree, ncdu, sqlite3, bc, time, pigz, GNU parallel, tmux,
   htop, lsof, strace, ping, dig, nc, and the editors nano and vim-tiny (`vi`, `vim`)
 - the system libraries common R packages need: HDF5, GLPK, GSL, cairo, udunits, SQLite and PostgreSQL
-- the agents: Codex, DeepSeek Harness and OpenCode, and Claude Code and Antigravity, which the app downloads (see
-  [Container engines](/guides/engines/#claude-code-and-antigravity)); `agy` starts Antigravity in a terminal
+- the agents you installed: DeepSeek Harness, Claude Code, Codex, OpenCode, Copilot and Antigravity
+  (see [Installing agents](/guides/installing-agents/)), mounted read-only; `agy` starts Antigravity in a terminal,
+  `copilot` Copilot
 - [storyteller](/guides/reports/), for reports
 
 GPU tooling and other native libraries are not in the image: the agent installs what an analysis needs.
@@ -30,7 +31,7 @@ The agent installs software into the **project**, not the image, so it is there 
 - their download caches
 
 `codeflower-env-export` writes a readable recipe of everything installed (requirements files, conda
-`.yml`s and an renv lockfile), to recreate it elsewhere. Behind a [network allowlist](/guides/network-isolation/), installing needs
+`.yml`s and an renv lockfile), and `codeflower-env-restore` installs it again, e.g. on another computer. Behind a [network allowlist](/guides/network-isolation/), installing needs
 `@pypi`, `@conda`, `@cran`, `@bioconductor` or similar.
 
 Before it makes the first figures of an analysis, the agent asks which plotting library you want them in
@@ -41,12 +42,13 @@ Before it makes the first figures of an analysis, the agent asks which plotting 
 | Path | What |
 | --- | --- |
 | `/data/input/*`, `/data/output/*`, `/data/code/*`, `/data/skills/*` | [your folders](/guides/projects-and-folders/) |
-| `/codeflower-state/workspace` | its working directory: scripts, figures, results, draft reports, logs |
+| `/codeflower-state/workspace` | its working directory: `scripts/` (code and configs), `data/` (large data), `figures/`, `results/` (small tables), `reports/`, `logs/` |
 | `/codeflower-state/env` | the project's software environment |
 
 Its instructions (`AGENTS.md`, and `CLAUDE.md` for Claude Code) are in the workspace. They tell it how to work:
-numbered, rerunnable scripts; checking its own results; showing figures; writing reports; delivering to
-`/data/output`. You can edit them for a project; a newer image keeps your edits.
+numbered, rerunnable scripts; code apart from data, so the project can [move to another
+computer](/guides/move-a-project/) without it; checking its own results; showing figures; writing reports;
+delivering to `/data/output`. You can edit them for a project; a newer image keeps your edits.
 
 ## code flower's tools
 
@@ -58,9 +60,11 @@ The agent uses these by itself; you can also run them with a `!` command in the 
 | `codeflower-doctor` | what this sandbox may use: the job's CPUs, memory and end time, disk, GPUs, the network allowlist |
 | `codeflower-inventory [PATHS]` | describes data folders: tables (CSV, Parquet), HDF5, AnnData, loom, 10x, Zarr, SQLite, zip |
 | `codeflower-env-export` | records the installed environments |
+| `codeflower-env-restore` | installs them again from that record, e.g. after an [import](/guides/move-a-project/) |
+| `codeflower-export-check` | checks the workspace before you [export](/guides/move-a-project/) the project: sizes, misplaced files, and the `EXPORT.md` note |
 | `codeflower-network [check HOST]` | in an [isolated](/guides/network-isolation/) sandbox: what it may reach |
 | `codeflower-sketch` | the [icon gallery](/guides/skills-and-icons/#icons-for-figures) for scientific figures |
-| `codeflower-chat` | the project's other chats: reads them, and [forks or starts](/guides/chatting/#agents-and-other-chats) chats once you allow it |
+| `codeflower-chat` | the project's other chats: reads them, [forks or starts](/guides/chatting/#agents-and-other-chats) chats once you allow it, and [coordinates](/guides/chatting/#chats-working-side-by-side) with the chats working now |
 
 When the sandbox starts, it also writes a snapshot of its environment and an inventory of your input folders,
 which the agent reads first.

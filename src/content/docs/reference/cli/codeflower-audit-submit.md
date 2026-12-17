@@ -2,7 +2,7 @@
 title: "codeflower audit submit"
 description: "Upload a sealed audit folder to the audit registry"
 sidebar:
-  order: 8
+  order: 14
   label: "audit submit"
 ---
 

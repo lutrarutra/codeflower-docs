@@ -2,7 +2,7 @@
 title: "codeflower audit seal"
 description: "Assemble an audit's public folder and stamp it"
 sidebar:
-  order: 7
+  order: 13
   label: "audit seal"
 ---
 

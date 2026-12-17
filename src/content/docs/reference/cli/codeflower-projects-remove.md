@@ -2,7 +2,7 @@
 title: "codeflower projects remove"
 description: "Delete a project and everything in it"
 sidebar:
-  order: 35
+  order: 43
   label: "projects remove"
 ---
 

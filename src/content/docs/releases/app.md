@@ -7,6 +7,17 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.54.0
+
+*2026-12-17*
+
+- Agents are no longer in the sandbox image. The app installs the versions the image names into its agents folder (`agents_dir`, by default `~/codeflower/agents`), which every sandbox mounts read-only. `codeflower agents` lists, adds, installs, removes and prunes them, and `install_agents` in `config.yaml` names the ones to keep installed. `codeflower pull` and each start install those plus every agent already in the folder, so a compute node with no internet has them after one `pull` on the login node. An agent that is missing can be installed from the window while the sandbox runs. `codeflower images prune` also removes agent versions that no kept image needs.
+- GitHub Copilot CLI runs in every sandbox. Sign in with a GitHub device code in the sandbox, or set `agents.copilot.api_key` to a fine-grained GitHub token. With a `provider` (openai, anthropic or openrouter), its models are offered next to GitHub's, and the key stays outside the sandbox. `codeflower tui` opens its terminal UI.
+- `codeflower projects export PROJECT [FILE|-]` writes a project to one archive: its code and the recipe of its environments, plus results, data, inputs or the environments themselves with `--with-results`, `--with-data`, `--with-inputs` and `--with-env`. It never holds the image, sign-ins, keys or chats, and it lists what it left out, why, and how to get it back. `codeflower projects import FILE|- [NEW]` makes a new project from it under any name and rebuilds the environments there. It never changes an existing project, and nothing can use the project until the import is done. On Windows, an archive's installed environments are always rebuilt from the recipe, as their links would not work in the sandbox.
+- Chats in a sandbox can message each other and are told when another chat edited the same file. `chat_messages: false` in `config.yaml` turns this off.
+- Codex chats always run in Full access, without Codex's own sandbox, which cut code flower's commands off. The mode setting is gone from the chat.
+- Sandboxes run sandbox 0.52.0, and the window's page is ui 0.54.0.
+
 ## v0.53.0
 
 *2026-12-15*

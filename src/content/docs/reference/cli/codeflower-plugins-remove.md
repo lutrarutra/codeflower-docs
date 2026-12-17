@@ -2,7 +2,7 @@
 title: "codeflower plugins remove"
 description: "Remove a project's plugin (the config's are switched off with disable)"
 sidebar:
-  order: 29
+  order: 35
   label: "plugins remove"
 ---
 

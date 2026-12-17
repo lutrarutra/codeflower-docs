@@ -2,7 +2,7 @@
 title: "codeflower plugins list"
 description: "List an agent's plugins in a project and whether they are fetched"
 sidebar:
-  order: 28
+  order: 34
   label: "plugins list"
 ---
 

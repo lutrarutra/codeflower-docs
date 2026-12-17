@@ -64,13 +64,17 @@ The image is older than the app. Run `codeflower pull`, then start the sandbox a
 
 ## The agent is not installed
 
-> Claude Code is not installed in this sandbox.
+> Claude Code is not installed in this sandbox: press Install, or run `codeflower agents install claude` on this computer.
 
-Claude Code and Antigravity are not in the image: the app downloads them and gives them to the sandbox when it
-starts. Without internet access, as on many compute nodes, the download fails. Run `codeflower pull` once where
-there is internet access, such as the login node, and start again. When other agents are available too, the
-sandbox starts without the missing one and warns you. See
-[Claude Code and Antigravity](/guides/engines/#claude-code-and-antigravity).
+The agents are not in the image: each is installed once per machine. Press Install in the
+sandbox, or run `codeflower agents install claude`. Without internet access, as on many compute nodes, the
+download fails: run it once where there is internet access, such as the login node, into a folder the nodes share.
+See [Installing agents](/guides/installing-agents/).
+
+> … is not installed: run `codeflower agents add claude` …
+
+A task or terminal UI does not download an agent you have never installed. Add it (`codeflower agents add claude`,
+downloaded at the next start) or install it now (`codeflower agents install claude`).
 
 ## The agent is not signed in
 

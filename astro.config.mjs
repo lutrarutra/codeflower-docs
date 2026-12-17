@@ -52,8 +52,10 @@ export default defineConfig({
           label: 'Running sandboxes',
           items: [
             'guides/projects-and-folders',
+            'guides/move-a-project',
             'guides/sandbox-run-task',
             'guides/engines',
+            'guides/installing-agents',
             'guides/hpc',
             'guides/batch-jobs',
             'guides/network-isolation',

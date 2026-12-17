@@ -131,9 +131,12 @@ write('versions.json', {
     claude: runtimes['@agentclientprotocol/claude-agent-acp'],
     codex: runtimes['@openai/codex'],
     codexAcp: runtimes['@agentclientprotocol/codex-acp'],
-    dsh: runtimes['@deepseek-ai/dsh'],
+    // dsh has its own package.json in the sandbox, which codeflower-agents installs from.
+    dsh: readJSON(join(path('sandbox'), 'agents/dsh/package.json')).dependencies['@deepseek-ai/dsh'],
     opencode: runtimes['opencode-linux-x64-baseline'],
-    // Downloaded by the app at the release the image names, never in the image.
+    // The arm64 and x64 packages are always pinned together.
+    copilot: runtimes['@github/copilot-linux-x64'],
+    // Downloaded by codeflower-agents at the release the image names, never in the image.
     antigravity: /ARG ANTIGRAVITY_VERSION=([\w.-]+)/.exec(dockerfile)?.[1],
   },
 });

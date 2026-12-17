@@ -2,7 +2,7 @@
 title: "codeflower audit check"
 description: "Validate an audit's facts"
 sidebar:
-  order: 4
+  order: 10
   label: "audit check"
 ---
 

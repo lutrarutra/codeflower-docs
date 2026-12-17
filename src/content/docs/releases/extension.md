@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.43.0
+
+*2026-12-17*
+
+- When a sandbox refuses the window's token, the window says so and asks for the sandbox's current `codeflower://` line, instead of "Unexpected server response: 401".
+- The chat is ui 0.54.0: messages between chats, Install and Sign in buttons for agents, and Copilot's sign-in code.
+
 ## v0.42.3
 
 *2026-12-15*

@@ -2,7 +2,7 @@
 title: "codeflower chats"
 description: "List a sandbox's chats, for codeflower attach"
 sidebar:
-  order: 10
+  order: 16
   label: "chats"
 ---
 

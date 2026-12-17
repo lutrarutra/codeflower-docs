@@ -7,6 +7,16 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.54.0
+
+*2026-12-17*
+
+- Messages that chats send each other show in both chats: what was sent, to which chat, and what became of it.
+- An agent the sandbox has not installed has an Install button with its progress. In the new chat dialog, an agent that is signed out has a Sign in button.
+- The sign-in dialog suggests giving an API key to the app outside the sandbox, where the agent cannot read it.
+- A device sign-in, such as Copilot's, shows the code to enter with a Copy button.
+- A page opened without its key asks for the link or the key instead of stopping.
+
 ## v0.53.0
 
 *2026-12-14*

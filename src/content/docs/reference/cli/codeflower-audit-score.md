@@ -2,7 +2,7 @@
 title: "codeflower audit score"
 description: "Derive the scores and write audit.json"
 sidebar:
-  order: 6
+  order: 12
   label: "audit score"
 ---
 

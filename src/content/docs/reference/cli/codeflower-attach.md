@@ -2,7 +2,7 @@
 title: "codeflower attach"
 description: "Open a sandbox's chat in the agent's own terminal UI"
 sidebar:
-  order: 2
+  order: 8
   label: "attach"
 ---
 
@@ -16,7 +16,7 @@ After Enter, type ~. to detach, ~s to switch to another chat, ~q to quit the ter
 
 Files the agent shows (codeflower-show) appear as links that open them in your browser, in the page of "codeflower client": on this computer's page, or over SSH through remote access (codeflower tunnel pair) when it is on.
 
-OpenCode's and Codex's terminal UIs share the chat with VS Code and the app's page: each shows and can continue it. Claude Code's takes the chat over while it runs (after the chat's current turn): the page and VS Code follow it, and what they send is typed into it, until you quit it (~q), when they have the chat again. DeepSeek Harness has no terminal UI, and Antigravity's cannot share a chat: use it with "codeflower tui".
+OpenCode's and Codex's terminal UIs share the chat with VS Code and the app's page: each shows and can continue it. Claude Code's takes the chat over while it runs (after the chat's current turn): the page and VS Code follow it, and what they send is typed into it, until you quit it (~q), when they have the chat again. DeepSeek Harness has no terminal UI, and Antigravity's and Copilot's cannot share a chat: use them with "codeflower tui".
 
 
 ## Usage

@@ -43,6 +43,11 @@
     "mode": "queue"
   },
   {
+    "title": "Export check",
+    "description": "Get the project ready to move to another computer.",
+    "mode": "queue"
+  },
+  {
     "title": "Wrap up",
     "description": "Stop the current step and preserve progress.",
     "mode": "interrupt"

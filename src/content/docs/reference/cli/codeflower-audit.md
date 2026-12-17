@@ -2,7 +2,7 @@
 title: "codeflower audit"
 description: "Check, score, seal and verify paper audits"
 sidebar:
-  order: 3
+  order: 9
   label: "audit"
 ---
 

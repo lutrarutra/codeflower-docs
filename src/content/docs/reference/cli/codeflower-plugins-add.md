@@ -2,7 +2,7 @@
 title: "codeflower plugins add"
 description: "Add a plugin to a project; it is fetched before the next start"
 sidebar:
-  order: 24
+  order: 30
   label: "plugins add"
 ---
 

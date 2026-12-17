@@ -68,7 +68,8 @@ On a cluster, a sandbox is a batch job: Apptainer runs it on a compute node, and
    ```sh
    codeflower pull --engine apptainer
    ```
-   This also downloads Claude Code and Antigravity.
+   This also installs the agents you list under `install_agents` (or installed before) into a folder next
+   to `image_dir`; see [Installing agents](/guides/installing-agents/#on-a-cluster).
 
 5. Sign the agent in once, from an interactive session (see below), so batch jobs start signed in.
 </Steps>
@@ -88,6 +89,7 @@ A cluster config with sandboxes, the app on the login node, and [batch jobs](/gu
 # yaml-language-server: $schema=https://docs.codeflower.app/schema/config.json
 engine: apptainer
 image_dir: /groups/mylab/codeflower/images
+install_agents: [claude, codex]             # installed by pull, next to image_dir
 env_dir: /scratch/$USER/codeflower/envs
 workspace_dir: /scratch/$USER/codeflower/workspaces
 skills: [/groups/mylab/codeflower/skills]   # the lab's skills, in every sandbox

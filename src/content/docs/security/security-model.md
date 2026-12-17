@@ -40,6 +40,7 @@ What it could find:
 | An agent's API key in config.yaml or a project's settings, also for an endpoint of your own | with the app, which adds it to the agent's requests | no: the sandbox has a placeholder that works only for it, while it runs |
 | An OpenCode key for a provider other than OpenRouter, Anthropic, OpenAI, DeepSeek or OpenCode Zen | OpenCode's environment | yes |
 | A Claude subscription token (`claude setup-token`) in config.yaml | Claude Code's settings in the project | yes, one long-lived token |
+| A GitHub token for Copilot in config.yaml | Copilot's environment | yes |
 | A sign-in made in the sandbox | the agent's files in the project (`harness/`; Antigravity: `home/.gemini/`) | yes, with its refresh token |
 | Keys typed into a sign-in or the Manage view, MCP servers' secrets | the project, or the agent's sessions | yes |
 

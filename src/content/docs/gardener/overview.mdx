@@ -23,13 +23,14 @@ People review and merge: the gardener never merges.
 
 Every issue and every scheduled run is a chat in the repository's code flower project, named
 `gardener-OWNER-NAME`. Open it in [VS Code](/guides/vscode/) or the [app's window](/guides/app-window/) to read
-along, or to take over. The agent is Claude Code, Codex, DeepSeek Harness, OpenCode or Antigravity, with an API
-key, a subscription, or a model on an OpenAI-compatible endpoint of your own. For Antigravity, use a Gemini API key: its
-sign-in works, but is likely against Google's terms in a gardener.
+along, or to take over. The agent is Claude Code, Codex, DeepSeek Harness, OpenCode, Antigravity or Copilot, with
+an API key, a subscription, or a model on an OpenAI-compatible endpoint of your own. For Antigravity, use a Gemini API
+key: its sign-in works, but is likely against Google's terms in a gardener. For Copilot, use a machine account's
+Copilot plan or a provider's key (see [set-up](/gardener/set-up/#copilots-github-token)).
 
 ## How a run works
 
-<Diagram name="gardener" caption="The gardener runs on a machine of yours. The sandbox never gets a GitHub token: the gardener pushes the agent's work itself." />
+<Diagram name="gardener" caption="The gardener runs on a machine of yours. The sandbox never gets a token that can write to GitHub: the gardener pushes the agent's work itself." />
 
 1. GitHub sends the gardener a webhook: a label, a mention, a review. Scheduled tasks start on their own.
 2. The gardener checks that the person may start runs (see [Who may start runs](/gardener/configure/#who-may-start-runs)),
@@ -41,7 +42,8 @@ sign-in works, but is likely against Google's terms in a gardener.
    `gardener/…` branch with the App's token, so your CI runs on them.
 5. It opens or updates the pull request or issue, and edits its *Working on it* comment to the result.
 
-The sandbox never gets a GitHub token: the gardener holds every credential that can write to GitHub. See
+The sandbox never gets a token that can write to GitHub: the gardener holds every credential that can (Copilot's
+GitHub token, if you use one, has only the Copilot Requests permission). See
 [Security](/gardener/security/).
 
 ## What you need

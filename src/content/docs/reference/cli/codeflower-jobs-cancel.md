@@ -2,7 +2,7 @@
 title: "codeflower jobs cancel"
 description: "Cancel jobs of a project"
 sidebar:
-  order: 19
+  order: 25
   label: "jobs cancel"
 ---
 

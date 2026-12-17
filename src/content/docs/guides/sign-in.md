@@ -19,6 +19,7 @@ for a new chat opens its sign-in instead.
 | DeepSeek Harness | a DeepSeek API key, or any OpenAI-compatible endpoint with its key |
 | OpenCode | a terminal runs `opencode auth login`: a ChatGPT subscription, or a key for OpenAI, Anthropic, OpenRouter, OpenCode Zen and others |
 | Antigravity | a personal Google account (a terminal shows a link: sign in there, then paste the code it gives), or a Gemini API key in config.yaml or the project's settings |
+| Copilot | a GitHub account with a Copilot plan (a terminal runs `copilot login --device-code`: open the link and enter the code), or, in config.yaml or the project's settings, a GitHub token, a provider's API key or an endpoint of your own |
 
 Terminal sign-ins run in a terminal in the dialog; links it prints become buttons, and codes it asks for get a
 field. The sandbox needs to reach the agent's service, which a
@@ -26,6 +27,11 @@ field. The sandbox needs to reach the agent's service, which a
 
 Antigravity's dialog offers only the Google sign-in: its key goes in config.yaml or the project's settings (see
 [API keys](#api-keys)), the only places it stays outside the sandbox.
+
+Copilot signs in with any GitHub account that has a Copilot plan: Free, Pro, Pro+, Business, Enterprise or
+Education. The sandbox has no credential store, so the sign-in is saved in plain text in the project
+(`harness/copilot/config.json`), where the agent can read it. `GH_TOKEN` or `GITHUB_TOKEN` given to the sandbox (for
+`gh`, with `--env`) are not passed to Copilot, so they cannot take the place of its sign-in.
 
 ## Endpoints of your own
 
@@ -53,7 +59,7 @@ In VS Code, *Sign in…* on the worker asks step by step: the URL, the key, then
 the endpoint lists (or typed, separated by commas, when it lists none), and the effort values. Testing the
 connection, each model's settings and editing what is saved are on the app's page.
 
-dsh and OpenCode can also take an endpoint from config.yaml, or from a project's settings, instead of the dialog:
+dsh, OpenCode and Copilot can also take an endpoint from config.yaml, or from a project's settings, instead of the dialog:
 
 ```yaml
 agents:
@@ -65,7 +71,10 @@ agents:
 
 For dsh it takes the place of the endpoint saved in the Manage view while config.yaml names it, which stays as it
 is. For OpenCode, give `provider` too to name it (else it is `codeflower`), and choose the model as
-`codeflower/<model>`. The app reaches the endpoint with the key, so with network isolation the sandbox does not need
+`codeflower/<model>`. For Copilot likewise: its models are offered next to GitHub's, as `<provider>/<model>` or
+`codeflower/<model>`, and without a GitHub sign-in or token new chats start on the endpoint's first model, so no
+Copilot plan is needed. Copilot offers only the models it is told of: without `models`, those the endpoint lists
+when the sandbox starts. The app reaches the endpoint with the key, so with network isolation the sandbox does not need
 to reach it; without a key the sandbox reaches it itself, and isolation allows its host.
 
 ## API keys
@@ -81,8 +90,8 @@ agents:
     api_key_file: ~/.secrets/gemini-key   # a file on this computer
 ```
 
-The key stays outside the sandbox, where the agent cannot read it. How, the exceptions, Claude's setup token and
-which credential to choose are in [Authentication](/guides/authentication/).
+The key stays outside the sandbox, where the agent cannot read it. How, the exceptions (Copilot's GitHub token is
+one), Claude's setup token and which credential to choose are in [Authentication](/guides/authentication/).
 
 ## Where logins are kept
 
@@ -92,7 +101,8 @@ The agents never get credentials as environment variables, but they can read the
 
 To sign a project out, delete that agent's folder in the project (e.g. `harness/claude`) while no sandbox of the
 project runs. Antigravity keeps its files in `home/.gemini` instead; delete
-`home/.gemini/antigravity-cli/antigravity-oauth-token` to sign it out.
+`home/.gemini/antigravity-cli/antigravity-oauth-token` to sign it out. For Copilot, delete
+`harness/copilot/config.json`.
 
 ## Antigravity and Google's terms
 
@@ -112,5 +122,22 @@ telemetry: allow it with
 ```yaml
 agents:
   antigravity:
+    telemetry: true
+```
+
+## Copilot and GitHub's terms
+
+GitHub's Terms of Service allow one person per account (a machine account for automation is allowed): give each
+person's projects their own sign-in. Its Acceptable Use Policies forbid excessive automated bulk activity. On
+individual plans, GitHub may use your prompts and suggestions to train models unless you opt out in your
+[Copilot settings](https://github.com/settings/copilot).
+
+code flower turns Copilot's client telemetry off, and does not sync a signed-in account's chats to GitHub
+(`remoteExport: false` in `harness/copilot/settings.json`, which is written once and is yours to edit after). To leave
+its telemetry on:
+
+```yaml
+agents:
+  copilot:
     telemetry: true
 ```

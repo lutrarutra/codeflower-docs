@@ -11,7 +11,7 @@ outside the sandbox too, except for the cases below.
 
 ## What stays outside the sandbox
 
-- **GitHub.** The sandbox never gets a GitHub token or the App's key. The gardener pushes the agent's work itself,
+- **GitHub.** The sandbox never gets a token that can write to GitHub, or the App's key. The gardener pushes the agent's work itself,
   with an installation token scoped to the one repository, which reaches git only through the environment of the
   push.
 - **API keys.** An API key from `secrets.env` stays with code flower, outside the sandbox: the agent gets a
@@ -31,11 +31,14 @@ These are in the sandbox, where the agent can read them:
 | Credential | Why |
 | --- | --- |
 | A Claude subscription token (`CLAUDE_CODE_OAUTH_TOKEN`) | Anthropic does not allow others to route requests made with subscription credentials |
+| Copilot's GitHub token (`COPILOT_GITHUB_TOKEN`) | Copilot trades it for tokens of its own; with only the Copilot Requests permission, it cannot write to GitHub |
 | A sign-in in the project (`codeflower-gardener login`) | it is the agent's own login, refresh token included |
 | An OpenCode key for a provider other than those `init` offers | code flower keeps keys outside only for the providers it knows the address of |
 
 `doctor` warns about each of them, about a sign-in in the project that takes the place of an API key, and about
-Antigravity's sign-in, which is likely against Google's terms here (see [set-up](/gardener/set-up/#a-sign-in-in-the-project)).
+Antigravity's sign-in, which is likely against Google's terms here (see [set-up](/gardener/set-up/#a-sign-in-in-the-project)),
+and about Copilot's GitHub token or sign-in, which should be a machine account's (see
+[set-up](/gardener/set-up/#copilots-github-token)).
 
 ## Prompt injection
 
