@@ -25,6 +25,6 @@ Also available as `codeflower agents ls`.
 | --- | --- | --- |
 | `--config string` |  | config directory with config.yaml (or set $CODEFLOWER_CONFIG; default ~/.codeflower) |
 | `--engine string` | `auto` | engine whose images to review: auto, docker, podman, or apptainer |
-| `--image string` |  | sandbox image whose agent versions to install (or set $CODEFLOWER_IMAGE; default: the config's image, else ghcr.io/lutrarutra/codeflower-sandbox:0.53.1) |
-| `--image-tag string` |  | build of the published image to use instead of 0.53.1, the release this app is made for: latest, another release (0.2.1, or 0.2 for its newest patch) or a commit (sha-abc1234) (or set $CODEFLOWER_IMAGE_TAG) |
+| `--image string` |  | sandbox image whose agent versions to install (or set $CODEFLOWER_IMAGE; default: the config's image, else ghcr.io/lutrarutra/codeflower-sandbox:0.53.2) |
+| `--image-tag string` |  | build of the published image to use instead of 0.53.2, the release this app is made for: latest, another release (0.2.1, or 0.2 for its newest patch) or a commit (sha-abc1234) (or set $CODEFLOWER_IMAGE_TAG) |
 | `--projects-dir string` |  | folder of the projects started with --project (or projects_dir in the config; default ~/codeflower/projects) |

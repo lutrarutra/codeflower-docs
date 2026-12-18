@@ -89,15 +89,19 @@ copying it. The pipeline downloads them instead.
 
 ## Publish it
 
-Push the folder **unchanged** to a new, empty GitHub repository and give it the topic `codeflower-audit`, so
-others auditing the same paper find it:
+Push the folder **unchanged** to a new, empty GitHub repository named `cf-audit-` and the DOI, and give it the
+topic `codeflower-audit`, so others auditing the same paper find it. The seal leaves out `.git`, so committing
+the folder does not break it. `-f` also adds files a `.gitignore` in the pipeline would leave out, since
+every sealed file has to be in the repository. Seal prints these commands for your audit:
 
 ```sh
 cd ~/audits/audit-10-1038-s41586-020-2649-2
-gh repo create audit-10-1038-s41586-020-2649-2 --public --source . --push
+git init && git add -A -f . && git commit -m "Sealed audit"
+gh repo create cf-audit-10-1038-s41586-020-2649-2 --public --source . --push
+gh repo edit --add-topic codeflower-audit
 ```
 
-Any edit breaks the seal. To change an audit, reopen the project (`codeflower sandbox --continue PROJECT`),
+Any other edit breaks the seal. To change an audit, reopen the project (`codeflower sandbox --continue PROJECT`),
 discuss the change with the agent, and let it score and seal again. The new seal names the one it replaces.
 
 ## Check an audit
@@ -105,7 +109,7 @@ discuss the change with the agent, and let it score and seal again. The new seal
 Anyone can check a sealed audit, for example a clone of its repository:
 
 ```sh
-codeflower audit verify audit-10-1038-s41586-020-2649-2
+codeflower audit verify cf-audit-10-1038-s41586-020-2649-2
 ```
 
 Without code flower, use [codeflower-audit](https://github.com/lutrarutra/codeflower-audit), the same checks on
@@ -113,7 +117,7 @@ their own: download its binary for your system from its releases, or with Go:
 
 ```sh
 go install github.com/lutrarutra/codeflower-audit/cmd/codeflower-audit@latest
-codeflower-audit verify audit-10-1038-s41586-020-2649-2
+codeflower-audit verify cf-audit-10-1038-s41586-020-2649-2
 ```
 
 It checks that:

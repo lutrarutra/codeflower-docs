@@ -1269,5 +1269,28 @@
       "pi": "1.10.0",
       "piAcp": "0.0.36"
     }
+  },
+  {
+    "app": "v0.55.2",
+    "sandbox": "v0.53.2",
+    "sandboxImage": "ghcr.io/lutrarutra/codeflower-sandbox:0.53.2",
+    "ui": "v0.55.1",
+    "storyteller": "v0.9.1",
+    "extension": "v0.44.0",
+    "tunnel": "dev",
+    "tunnelProtocol": 1,
+    "claudeAgentSdk": "0.3.341",
+    "audit": "v0.5.1",
+    "agents": {
+      "claude": "0.117.1",
+      "codex": "0.177.4",
+      "codexAcp": "2.15.0",
+      "dsh": "0.2.2-rc.5",
+      "opencode": "1.19.6",
+      "copilot": "1.0.127",
+      "antigravity": "1.5.31",
+      "pi": "1.10.0",
+      "piAcp": "0.0.36"
+    }
   }
 ]

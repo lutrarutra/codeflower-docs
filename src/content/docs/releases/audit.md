@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.5.1
+
+*2026-12-18*
+
+- After sealing, `seal` prints the commands that publish the audit unchanged: a commit of the folder, a new GitHub repository named `cf-audit-` and the DOI, and the `codeflower-audit` topic. The commit includes files a pipeline's `.gitignore` would leave out, which the registry needs to verify the audit.
+
 ## v0.5.0
 
 *2026-12-15*

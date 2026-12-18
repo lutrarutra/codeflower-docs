@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.2
+
+*2026-12-18*
+
+- Audits use codeflower-audit 0.5.1: the agent gives you the exact commands to push a sealed audit to GitHub.
+- A new pipeline's `.gitignore` no longer hides its reference values (`expected/reference/results/`), which a sealed audit has to include.
+- The docs in the image, for the codeflower-help skill, are those of 0.53.1's release.
+
 ## v0.53.1
 
 *2026-12-18*
