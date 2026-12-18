@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.1
+
+*2026-12-18*
+
+- Questions an agent asks show its markdown: headings, lists, tables and links, in the chat and on the Focus board, where a long one scrolls.
+
 ## v0.55.0
 
 *2026-12-17*

@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.1
+
+*2026-12-18*
+
+- The app's window is ui 0.55.1: questions from agents show their markdown. Sandboxes run image 0.53.1.
+
 ## v0.55.0
 
 *2026-12-17*

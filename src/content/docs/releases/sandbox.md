@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.1
+
+*2026-12-18*
+
+- The chat page is ui 0.55.1: questions from agents show their markdown.
+- The docs in the image, for the codeflower-help skill, are those of 0.53.0's release.
+
 ## v0.53.0
 
 *2026-12-17*

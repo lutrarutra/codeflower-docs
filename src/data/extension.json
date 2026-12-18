@@ -32,6 +32,11 @@
       "palette": false
     },
     {
+      "id": "codeflower.installAgent",
+      "title": "Install",
+      "palette": false
+    },
+    {
       "id": "codeflower.plugins",
       "title": "Plugins…",
       "palette": false

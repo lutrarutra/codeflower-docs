@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.44.0
+
+*2026-12-18*
+
+- An agent the sandbox has not installed yet shows as "not installed" in the agents tree, with an Install action, the download's progress, and Install again after a failed try. Signing in to one offers to install it first. "can't run here" is left for an agent that cannot run in the sandbox at all.
+- The chat is ui 0.55.1: questions from agents show their markdown.
+
 ## v0.43.1
 
 *2026-12-17*
