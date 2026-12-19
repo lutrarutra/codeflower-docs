@@ -7,6 +7,16 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.3
+
+*2026-12-19*
+
+- Claude chats run the Claude ACP adapter 0.118.1 with Claude Code 2.1.347 (Agent SDK 0.3.347). A fresh chat shows the model it really runs on, a Write's approval shows the file's old text, and a model switch made just as a turn starts is no longer ignored. Read-only and accept-edits Bash commands with `$`, brackets, comments or newlines now ask before running.
+- Codex chats run codex-acp 2.16.1 with Codex 0.178.0. A reopened chat keeps its model, reasoning effort and permissions, and speed is one choice that includes Ultrafast.
+- Copilot chats run GitHub Copilot CLI 1.0.129. It loads project skills from `.copilot/skills` and MCP servers from `.copilot/mcp-config.json` in trusted workspaces, and switches to an available model when yours is retired.
+- Antigravity chats run Antigravity CLI 1.6.1. A chat reopened in another folder runs its commands there, and attachments survive a switch to a model that cannot read them.
+- The docs in the image, for the codeflower-help skill, are those of 0.53.2's release.
+
 ## v0.53.2
 
 *2026-12-18*

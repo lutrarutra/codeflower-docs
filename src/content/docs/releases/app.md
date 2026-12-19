@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.3
+
+*2026-12-19*
+
+- Sandboxes run image 0.53.3, with Claude Code 2.1.347, Codex 0.178.0, GitHub Copilot CLI 1.0.129 and Antigravity CLI 1.6.1. The new agent versions install at your next start or `codeflower pull`.
+
 ## v0.55.2
 
 *2026-12-18*
