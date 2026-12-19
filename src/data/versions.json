@@ -4,7 +4,7 @@
   "sandboxImage": "ghcr.io/lutrarutra/codeflower-sandbox:0.53.2",
   "ui": "v0.55.1",
   "storyteller": "v0.9.1",
-  "extension": "v0.44.0",
+  "extension": "v0.45.0",
   "tunnel": "dev",
   "tunnelProtocol": 1,
   "claudeAgentSdk": "0.3.341",
