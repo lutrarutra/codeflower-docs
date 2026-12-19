@@ -7,6 +7,15 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.56.0
+
+*2026-12-19*
+
+- Your messages show their markdown, like the agent's replies: code blocks, inline code, lists and links, with HTML shown as you typed it. A long message is cut to its first lines, with Show more.
+- A long paste in the message box (40 lines or 4000 characters, a log for instance) goes as a file, like a pasted screenshot, so the agent reads or searches it instead of carrying it all in its context. Hover the "Pasted text" chip to see its first lines, or put it back in the message as text.
+- A request to start or message a chat shows the agent's message as markdown, whole, in a box that scrolls.
+- A turn that never ended on record (its prompt failed, or the sandbox stopped mid-turn) no longer runs on into the next message: it ends with its last entry.
+
 ## v0.55.1
 
 *2026-12-18*

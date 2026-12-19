@@ -7,6 +7,12 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.45.1
+
+*2026-12-19*
+
+- The chat is ui 0.56.0: your messages show their markdown, long ones folded, a long paste goes as a file, and a request to start or message a chat shows its message as markdown.
+
 ## v0.45.0
 
 *2026-12-19*

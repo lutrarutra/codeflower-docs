@@ -7,6 +7,14 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.53.4
+
+*2026-12-19*
+
+- A chat named after its first message no longer shows that message's markdown in its title: code blocks are left out, and asterisks and backticks dropped.
+- The chat page it serves is ui 0.56.0: your messages show their markdown and long pastes go as files.
+- The docs in the image, for the codeflower-help skill, are those of 0.53.3's release.
+
 ## v0.53.3
 
 *2026-12-19*

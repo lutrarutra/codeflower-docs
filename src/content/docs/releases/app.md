@@ -7,6 +7,13 @@ sidebar:
 
 <!-- The ship skill adds an entry for each release, newest first. -->
 
+## v0.55.4
+
+*2026-12-19*
+
+- Sandboxes run image 0.53.4: chats named after their first message keep its markdown out of the title.
+- The window's chat is ui 0.56.0: your messages show their markdown, long ones folded, and a long paste goes as a file.
+
 ## v0.55.3
 
 *2026-12-19*
